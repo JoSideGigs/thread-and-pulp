@@ -59,15 +59,15 @@ export default function NewsletterSignup() {
     <section
       id="notify"
       aria-labelledby="notify-heading"
-      className="border-t border-edge bg-oatmeal"
+      className="border-t border-sand/60 bg-oatmeal"
     >
-      <div className="mx-auto max-w-6xl px-6 py-20 lg:px-8 lg:py-28">
-        <div className="mx-auto max-w-xl border border-edge bg-paper px-6 py-12 text-center sm:px-12 sm:py-14">
+      <div className="mx-auto max-w-6xl px-6 py-16 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-xl border border-sand/60 bg-paper px-6 py-12 text-center shadow-[0_2px_10px_rgba(102,81,66,0.08)] sm:px-12 sm:py-14">
           <h2
             id="notify-heading"
             className="font-display text-3xl leading-snug tracking-tight"
           >
-            Be first to know when the studio opens.
+            Be first to know when the <em>studio opens</em>.
           </h2>
           <p className="mt-5 leading-relaxed text-soft-brown">
             Join the studio list for launch announcements, original artwork
@@ -111,12 +111,12 @@ export default function NewsletterSignup() {
                       status.state === "error" ? "notify-error" : undefined
                     }
                     placeholder="you@example.com"
-                    className="w-full border border-soft-brown/40 bg-paper px-4 py-3 font-sans text-sm text-deep-brown placeholder:text-taupe/70 focus:border-soft-brown focus:outline-none disabled:opacity-60"
+                    className="w-full border border-sand bg-paper px-4 py-3 font-sans text-sm text-deep-brown placeholder:text-taupe/70 focus:border-soft-brown focus:outline-none disabled:opacity-60"
                   />
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="border border-deep-brown bg-deep-brown px-7 py-3 font-sans text-xs uppercase tracking-[0.18em] text-paper transition-colors hover:bg-transparent hover:text-deep-brown disabled:cursor-wait disabled:opacity-60 disabled:hover:bg-deep-brown disabled:hover:text-paper"
+                    className="border border-soft-brown px-7 py-3 font-sans text-xs uppercase tracking-[0.18em] text-deep-brown transition-colors hover:border-olive hover:bg-olive hover:text-paper disabled:cursor-wait disabled:opacity-60 disabled:hover:border-soft-brown disabled:hover:bg-transparent disabled:hover:text-deep-brown"
                   >
                     {isSubmitting ? "Sending…" : "Notify Me"}
                   </button>

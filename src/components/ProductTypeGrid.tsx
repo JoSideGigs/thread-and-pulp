@@ -5,16 +5,17 @@ export default function ProductTypeGrid() {
     <section
       id="browse"
       aria-labelledby="browse-heading"
-      className="border-y border-edge bg-oatmeal"
+      className="border-y border-sand/60 bg-oatmeal"
     >
-      <div className="mx-auto max-w-6xl px-6 py-20 lg:px-8 lg:py-28">
+      <div className="mx-auto max-w-6xl px-6 py-16 lg:px-8 lg:py-20">
         <div className="max-w-2xl">
-          <p className="font-sans text-xs uppercase tracking-[0.25em] text-olive">
+          <p className="flex items-center gap-3 font-sans text-xs uppercase tracking-[0.25em] text-olive">
+            <span aria-hidden="true" className="h-px w-8 bg-olive/60" />
             Explore the Atelier
           </p>
           <h2
             id="browse-heading"
-            className="mt-4 font-display text-3xl tracking-tight sm:text-4xl"
+            className="mt-5 font-display text-3xl tracking-tight sm:text-[2.5rem]"
           >
             Made to Live With
           </h2>
@@ -29,9 +30,9 @@ export default function ProductTypeGrid() {
           {productTypes.map((productType, index) => (
             <li
               key={productType.name}
-              className="border-t border-soft-brown/40 pt-6"
+              className="border-t border-soft-brown/30 pt-6"
             >
-              <p className="font-sans text-[0.65rem] tracking-[0.25em] text-taupe">
+              <p className="font-display text-lg italic text-sand">
                 {String(index + 1).padStart(2, "0")}
               </p>
               <h3 className="mt-3 font-display text-xl tracking-tight">

@@ -17,8 +17,9 @@ export default function SiteHeader() {
   }, [menuOpen]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-edge bg-paper/95 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-4 lg:px-8">
+    <header className="sticky top-0 z-40 border-b border-sand/70 bg-paper">
+      <div aria-hidden="true" className="h-0.5 bg-olive/80" />
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-4 sm:py-5 lg:px-8">
         <a href="#top" className="inline-block">
           <Image
             src={brandLogo.image}
@@ -26,8 +27,8 @@ export default function SiteHeader() {
             width={brandLogo.width}
             height={brandLogo.height}
             priority
-            sizes="192px"
-            className="h-10 w-auto sm:h-12"
+            sizes="224px"
+            className="h-11 w-auto sm:h-14"
           />
         </a>
 
@@ -39,8 +40,8 @@ export default function SiteHeader() {
                   href={item.href}
                   className={
                     item.emphasized
-                      ? "border border-soft-brown px-4 py-2 font-sans text-xs uppercase tracking-[0.15em] text-soft-brown transition-colors hover:bg-soft-brown hover:text-paper"
-                      : "font-sans text-xs uppercase tracking-[0.15em] text-soft-brown transition-colors hover:text-deep-brown"
+                      ? "border border-olive/70 px-4 py-2 font-sans text-xs uppercase tracking-[0.15em] text-olive transition-colors hover:bg-olive hover:text-paper"
+                      : "font-sans text-xs uppercase tracking-[0.15em] text-soft-brown/90 underline-offset-4 transition-colors hover:text-deep-brown hover:underline hover:decoration-olive/60"
                   }
                 >
                   {item.label}
@@ -52,7 +53,7 @@ export default function SiteHeader() {
 
         <button
           type="button"
-          className="inline-flex h-11 w-11 items-center justify-center border border-edge text-soft-brown md:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center border border-sand/80 text-soft-brown md:hidden"
           aria-expanded={menuOpen}
           aria-controls="mobile-nav"
           onClick={() => setMenuOpen((open) => !open)}
@@ -82,7 +83,7 @@ export default function SiteHeader() {
         <nav
           id="mobile-nav"
           aria-label="Primary"
-          className="border-t border-edge bg-paper md:hidden"
+          className="border-t border-sand/60 bg-paper md:hidden"
         >
           <ul className="mx-auto max-w-6xl px-6 py-3">
             {navigation.map((item) => (

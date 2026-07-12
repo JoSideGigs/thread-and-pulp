@@ -46,10 +46,35 @@
   }
 }
 
+/*
+ * Element-level theme guarantees. These mirror the Tailwind utilities used
+ * in components so the warm atelier theme holds even before utilities load.
+ */
+html {
+  background-color: var(--paper);
+  color-scheme: light;
+}
+
+body,
+main {
+  background-color: var(--paper);
+}
+
 body {
-  background: var(--paper);
   color: var(--deep-brown);
   font-family: var(--font-serif);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+}
+
+input,
+button {
+  color: inherit;
 }
 
 /* Keep anchored sections clear of the sticky header. */
