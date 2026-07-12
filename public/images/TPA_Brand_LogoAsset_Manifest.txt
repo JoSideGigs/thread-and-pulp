@@ -1,0 +1,21 @@
+THREAD & PULP ATELIER — LOGO ASSET MANIFEST
+
+Naming format:
+TPA_Brand_[LogoType]_[Descriptor]_[OrientationOrUse]_v01.ext
+
+Files:
+1. TPA_Brand_PrimaryLogo_OliveBranch_Horizontal_v01.png
+   Full primary logo with olive branch, EST. 2026, atelier line, and tagline.
+
+2. TPA_Brand_MonogramLogo_Horizontal_v01.png
+   T&P monogram with Atelier line.
+
+3. TPA_Brand_MonogramLogo_Horizontal_v01_DUPLICATE.png
+   Exact duplicate of file 2. Retained because all uploaded files were requested.
+   This duplicate can be deleted from the permanent brand library.
+
+4. TPA_Brand_PrimaryLogo_OliveBranch_Square_v01.png
+   Square-format version of the full primary logo.
+
+5. TPA_Brand_PrimaryLogo_DeckledPaperMockup_v01.jpeg
+   Styled brand mockup showing the primary logo on deckled watercolor paper.
