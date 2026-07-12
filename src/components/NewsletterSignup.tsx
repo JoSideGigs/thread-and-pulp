@@ -2,23 +2,58 @@
 
 import { useState, type FormEvent } from "react";
 
-// TEMPORARY: This form is client-side only for the launch preview. It
-// validates the address and shows a success state, but does not send or
-// store the email anywhere. Backend storage will be added after the
-// visual site is approved.
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+type Status =
+  | { state: "idle" }
+  | { state: "submitting" }
+  | { state: "error"; message: string }
+  | { state: "success" };
+
 export default function NewsletterSignup() {
   const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "error" | "success">("idle");
+  const [status, setStatus] = useState<Status>({ state: "idle" });
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const trimmed = email.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
-      setStatus("error");
+    if (!EMAIL_PATTERN.test(trimmed)) {
+      setStatus({
+        state: "error",
+        message:
+          "Please enter a valid email address — for example, you@example.com.",
+      });
       return;
     }
-    setStatus("success");
+
+    setStatus({ state: "submitting" });
+    try {
+      const response = await fetch("/api/notify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: trimmed }),
+      });
+      const data = await response.json().catch(() => null);
+      if (response.ok && data?.ok) {
+        setStatus({ state: "success" });
+        return;
+      }
+      setStatus({
+        state: "error",
+        message:
+          typeof data?.error === "string"
+            ? data.error
+            : "Something went wrong. Please try again in a moment.",
+      });
+    } catch {
+      setStatus({
+        state: "error",
+        message: "Something went wrong. Please try again in a moment.",
+      });
+    }
   };
+
+  const isSubmitting = status.state === "submitting";
 
   return (
     <section
@@ -40,7 +75,7 @@ export default function NewsletterSignup() {
           </p>
 
           <div aria-live="polite">
-            {status === "success" ? (
+            {status.state === "success" ? (
               <div className="mt-9 border border-olive/50 bg-oatmeal px-6 py-8">
                 <p className="font-display text-xl italic tracking-tight">
                   You’re on the studio list.
@@ -66,29 +101,32 @@ export default function NewsletterSignup() {
                     value={email}
                     onChange={(event) => {
                       setEmail(event.target.value);
-                      if (status === "error") setStatus("idle");
+                      if (status.state === "error") {
+                        setStatus({ state: "idle" });
+                      }
                     }}
-                    aria-invalid={status === "error"}
+                    disabled={isSubmitting}
+                    aria-invalid={status.state === "error"}
                     aria-describedby={
-                      status === "error" ? "notify-error" : undefined
+                      status.state === "error" ? "notify-error" : undefined
                     }
                     placeholder="you@example.com"
-                    className="w-full border border-soft-brown/40 bg-paper px-4 py-3 font-sans text-sm text-deep-brown placeholder:text-taupe/70 focus:border-soft-brown focus:outline-none"
+                    className="w-full border border-soft-brown/40 bg-paper px-4 py-3 font-sans text-sm text-deep-brown placeholder:text-taupe/70 focus:border-soft-brown focus:outline-none disabled:opacity-60"
                   />
                   <button
                     type="submit"
-                    className="border border-deep-brown bg-deep-brown px-7 py-3 font-sans text-xs uppercase tracking-[0.18em] text-paper transition-colors hover:bg-transparent hover:text-deep-brown"
+                    disabled={isSubmitting}
+                    className="border border-deep-brown bg-deep-brown px-7 py-3 font-sans text-xs uppercase tracking-[0.18em] text-paper transition-colors hover:bg-transparent hover:text-deep-brown disabled:cursor-wait disabled:opacity-60 disabled:hover:bg-deep-brown disabled:hover:text-paper"
                   >
-                    Notify Me
+                    {isSubmitting ? "Sending…" : "Notify Me"}
                   </button>
                 </div>
-                {status === "error" && (
+                {status.state === "error" && (
                   <p
                     id="notify-error"
                     className="mt-3 text-left font-sans text-sm text-soft-brown"
                   >
-                    Please enter a valid email address — for example,
-                    you@example.com.
+                    {status.message}
                   </p>
                 )}
               </form>

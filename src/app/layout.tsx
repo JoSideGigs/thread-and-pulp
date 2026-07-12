@@ -14,7 +14,7 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://threadandpulpatelier.com"),
+  metadataBase: new URL("https://threadandpulp.com"),
   title: "Thread & Pulp Atelier | Original Watercolors, Patterns & Home",
   description:
     "Thread & Pulp Atelier is Ashley Webster’s watercolor studio creating original art, timeless patterns, textiles, and thoughtfully made pieces for the home.",
