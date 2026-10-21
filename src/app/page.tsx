@@ -1,5 +1,6 @@
 import SiteHeader from "@/components/SiteHeader";
 import HeroSection from "@/components/HeroSection";
+import CommissionsTeaser from "@/components/CommissionsTeaser";
 import CollectionGrid from "@/components/CollectionGrid";
 import ProductTypeGrid from "@/components/ProductTypeGrid";
 import OriginalsSection from "@/components/OriginalsSection";
@@ -14,6 +15,7 @@ export default function Home() {
       <SiteHeader />
       <main>
         <HeroSection />
+        <CommissionsTeaser />
         <CollectionGrid />
         <ProductTypeGrid />
         <OriginalsSection />

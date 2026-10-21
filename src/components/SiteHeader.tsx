@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { brandLogo, navigation } from "@/data/site-content";
 
 export default function SiteHeader() {
@@ -20,7 +21,7 @@ export default function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-sand/70 bg-paper">
       <div aria-hidden="true" className="h-0.5 bg-olive/80" />
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-4 sm:py-5 lg:px-8">
-        <a href="#top" className="inline-block">
+        <Link href="/" className="inline-block">
           <Image
             src={brandLogo.image}
             alt={brandLogo.alt}
@@ -30,13 +31,13 @@ export default function SiteHeader() {
             sizes="224px"
             className="h-11 w-auto sm:h-14"
           />
-        </a>
+        </Link>
 
         <nav aria-label="Primary" className="hidden md:block">
           <ul className="flex items-center gap-7">
             {navigation.map((item) => (
               <li key={item.href}>
-                <a
+                <Link
                   href={item.href}
                   className={
                     item.emphasized
@@ -45,7 +46,7 @@ export default function SiteHeader() {
                   }
                 >
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -88,13 +89,13 @@ export default function SiteHeader() {
           <ul className="mx-auto max-w-6xl px-6 py-3">
             {navigation.map((item) => (
               <li key={item.href} className="border-b border-edge last:border-b-0">
-                <a
+                <Link
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
                   className="block py-3.5 font-sans text-sm uppercase tracking-[0.15em] text-soft-brown"
                 >
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

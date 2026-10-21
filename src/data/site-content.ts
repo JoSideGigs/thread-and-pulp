@@ -43,11 +43,12 @@ export const brandLogo = {
 };
 
 export const navigation: NavItem[] = [
-  { label: "Collections", href: "#collections" },
-  { label: "Originals", href: "#originals" },
-  { label: "Patterns & Textiles", href: "#patterns" },
-  { label: "About", href: "#about" },
-  { label: "Notify Me", href: "#notify", emphasized: true },
+  { label: "Collections", href: "/#collections" },
+  { label: "Originals", href: "/#originals" },
+  { label: "Commissions", href: "/commissions" },
+  { label: "Patterns & Textiles", href: "/#patterns" },
+  { label: "About", href: "/#about" },
+  { label: "Notify Me", href: "/#notify", emphasized: true },
 ];
 
 export const heroImage = {
@@ -145,6 +146,23 @@ export const originals: OriginalPreview[] = [
     image: "/images/TPA_Original_Magnolia01_FramedMockup_v01.png",
     imageAlt:
       "Framed watercolor of an open white magnolia blossom on a leafy branch, hanging on a plaster wall above a wooden sideboard.",
+  },
+];
+
+export const commissionSteps = [
+  {
+    title: "Share your idea",
+    description:
+      "Tell us what you’d like painted, the size, and your timeline.",
+  },
+  {
+    title: "We’ll talk it through",
+    description: "Ashley follows up with options and a quote.",
+  },
+  {
+    title: "Reserve your spot",
+    description:
+      "A 50% deposit starts the work, and the balance is due before delivery.",
   },
 ];
 

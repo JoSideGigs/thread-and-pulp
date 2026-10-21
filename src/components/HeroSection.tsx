@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { heroImage } from "@/data/site-content";
 
 export default function HeroSection() {
@@ -19,13 +20,19 @@ export default function HeroSection() {
             Fine art, textiles, and quietly timeless collections inspired by
             nature, home, and Southern living.
           </p>
-          <div className="mt-10 flex flex-col items-start gap-5 sm:flex-row sm:items-center">
+          <div className="mt-10 flex flex-col items-start gap-5 sm:flex-row sm:flex-wrap sm:items-center">
             <a
               href="#notify"
               className="w-full border border-soft-brown px-8 py-4 text-center font-sans text-xs uppercase tracking-[0.2em] text-deep-brown transition-colors hover:border-olive hover:bg-olive hover:text-paper sm:w-auto"
             >
               Notify Me at Launch
             </a>
+            <Link
+              href="/commissions"
+              className="w-full border border-sand px-8 py-4 text-center font-sans text-xs uppercase tracking-[0.2em] text-soft-brown transition-colors hover:border-olive hover:text-deep-brown sm:w-auto"
+            >
+              Commission a Painting
+            </Link>
             <p className="font-serif text-lg italic text-taupe">
               The first collections are opening soon.
             </p>
