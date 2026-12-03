@@ -128,7 +128,5 @@ export const commissionSteps = [
 export const contactEmail = "threadandpulpatelier@gmail.com";
 
 export const footerLinks: FooterLink[] = [
-  { label: "Instagram", href: "#" },
-  { label: "Pinterest", href: "#" },
   { label: "Email", href: `mailto:${contactEmail}` },
 ];
