@@ -1,7 +1,16 @@
-import Image from "next/image";
-import { originals } from "@/data/site-content";
+import Link from "next/link";
+import { originals } from "@/data/originals";
+import { getOriginalStatus } from "@/lib/originals";
+import OriginalCard from "@/components/OriginalCard";
 
-export default function OriginalsSection() {
+export default async function OriginalsSection() {
+  const listings = await Promise.all(
+    originals.map(async (original) => ({
+      original,
+      status: await getOriginalStatus(original),
+    })),
+  );
+
   return (
     <section
       id="originals"
@@ -20,38 +29,27 @@ export default function OriginalsSection() {
           Original Paintings
         </h2>
         <p className="mt-5 text-lg leading-relaxed text-soft-brown">
-          A selection of original watercolor paintings will be available when
-          the studio opens.
+          One-of-a-kind paintings by Ashley, each available once and shipped
+          within the United States.
         </p>
       </div>
 
       <ul className="mt-14 grid gap-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
-        {originals.map((original) => (
-          <li key={original.title}>
-            <div className="border border-sand/50 bg-oatmeal/60 p-2.5 shadow-[0_1px_6px_rgba(102,81,66,0.07)]">
-              <div className="relative aspect-[4/5] overflow-hidden">
-                <Image
-                  src={original.image}
-                  alt={original.imageAlt}
-                  fill
-                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
-            </div>
-            <h3 className="mt-5 font-display text-xl tracking-tight">
-              {original.title}
-            </h3>
-            <p className="mt-1 font-serif italic text-taupe">
-              {original.medium}
-            </p>
-            <p className="mt-3 inline-flex items-center gap-2 font-sans text-xs uppercase tracking-[0.18em] text-olive">
-              <span aria-hidden="true" className="h-1 w-1 rounded-full bg-olive" />
-              {original.availability}
-            </p>
+        {listings.map(({ original, status }) => (
+          <li key={original.slug}>
+            <OriginalCard original={original} status={status} />
           </li>
         ))}
       </ul>
+
+      <p className="mt-12">
+        <Link
+          href="/originals"
+          className="font-sans text-xs uppercase tracking-[0.18em] text-olive underline-offset-4 hover:underline"
+        >
+          View all originals
+        </Link>
+      </p>
     </section>
   );
 }

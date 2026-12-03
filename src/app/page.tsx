@@ -9,6 +9,9 @@ import AboutSection from "@/components/AboutSection";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import SiteFooter from "@/components/SiteFooter";
 
+// On-demand revalidation comes from the Stripe webhook; this is a fallback.
+export const revalidate = 3600;
+
 export default function Home() {
   return (
     <div id="top">

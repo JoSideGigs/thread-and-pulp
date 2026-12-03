@@ -22,12 +22,30 @@ export interface ProductType {
   status: "Available at Launch";
 }
 
-export interface OriginalPreview {
+export interface OriginalImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption?: string;
+}
+
+// Price and sold status are intentionally absent: Stripe is the source of
+// truth for both (see src/lib/originals.ts).
+export interface Original {
   title: string;
-  medium: "Original watercolor";
-  availability: "Available at launch";
-  image: string;
-  imageAlt: string;
+  slug: string;
+  medium: string;
+  dimensions: string;
+  framed: boolean;
+  // Where the artist's signature appears on the piece.
+  signature: string;
+  // One entry per paragraph.
+  description: string[];
+  images: OriginalImage[];
+  seoTitle: string;
+  metaDescription: string;
+  stripeProductId: string;
 }
 
 export interface FooterLink {
@@ -44,7 +62,7 @@ export const brandLogo = {
 
 export const navigation: NavItem[] = [
   { label: "Collections", href: "/#collections" },
-  { label: "Originals", href: "/#originals" },
+  { label: "Originals", href: "/originals" },
   { label: "Commissions", href: "/commissions" },
   { label: "Patterns & Textiles", href: "/#patterns" },
   { label: "About", href: "/#about" },
@@ -119,33 +137,6 @@ export const productTypes: ProductType[] = [
     description:
       "Artful pieces for the table, bedroom, kitchen, and collected home.",
     status: "Available at Launch",
-  },
-];
-
-export const originals: OriginalPreview[] = [
-  {
-    title: "Orchid Study",
-    medium: "Original watercolor",
-    availability: "Available at launch",
-    image: "/images/TPA_Studio_Orchid01_FramedMockup_v01.png",
-    imageAlt:
-      "Framed watercolor of a soft lavender orchid with a single bud, standing on a wooden table beside a speckled vase of dried flowers.",
-  },
-  {
-    title: "Tulip Study",
-    medium: "Original watercolor",
-    availability: "Available at launch",
-    image: "/images/TPA_Studio_YellowTulip01_FramedMockup_v01.png",
-    imageAlt:
-      "Framed watercolor of a yellow tulip with sweeping green leaves, resting on a linen-draped table next to a stoneware vase.",
-  },
-  {
-    title: "Magnolia Study",
-    medium: "Original watercolor",
-    availability: "Available at launch",
-    image: "/images/TPA_Original_Magnolia01_FramedMockup_v01.png",
-    imageAlt:
-      "Framed watercolor of an open white magnolia blossom on a leafy branch, hanging on a plaster wall above a wooden sideboard.",
   },
 ];
 
