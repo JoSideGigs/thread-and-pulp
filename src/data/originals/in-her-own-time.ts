@@ -14,21 +14,16 @@ export const inHerOwnTime: Original = {
   ],
   images: [
     {
-      src: "/images/in-her-own-time-main.jpg",
-      alt: "Original acrylic painting of an ivory and blush Southern magnolia in full bloom with two buds, on a muted blue ground, resting against a brick column.",
-      width: 1600,
-      height: 900,
-    },
-    {
-      src: "/images/in-her-own-time-room.jpg",
-      alt: "In Her Own Time shown in a light oak frame on a cream paneled wall above a wooden console with books, a ceramic vase, and a candlestick.",
-      width: 1312,
-      height: 1199,
-      caption: "Shown framed for illustration. Sold unframed.",
+      src: "/images/in-her-own-time-main-v2.jpg",
+      alt: "Original acrylic painting of an ivory and blush Southern magnolia in full bloom with two buds, on a muted blue ground.",
+      width: 1524,
+      height: 1202,
     },
   ],
   seoTitle: "In Her Own Time | Thread & Pulp Atelier",
   metaDescription:
     "In Her Own Time, an original acrylic magnolia painting by Ashley Webster. Ivory blooms on a muted steel-blue ground. 16 × 20 in, one of a kind.",
   stripeProductId: "prod_VjWYCiM5QdRvdP",
+  published: true,
+  createdAt: "2026-12-01",
 };

@@ -1,3 +1,4 @@
+import { draftMode } from "next/headers";
 import { NextResponse, type NextRequest } from "next/server";
 import { getOriginalBySlug } from "@/data/originals";
 import { getDefaultPrice, isSold } from "@/lib/originals";
@@ -27,7 +28,8 @@ export async function POST(request: NextRequest) {
   // The client only names the listing; product and price come from the repo
   // and Stripe, never from the request.
   const original = typeof slug === "string" ? getOriginalBySlug(slug) : undefined;
-  if (!original) {
+  const previewing = (await draftMode()).isEnabled;
+  if (!original || (!original.published && !previewing)) {
     return NextResponse.json(
       { ok: false, error: "That piece could not be found." },
       { status: 404 },

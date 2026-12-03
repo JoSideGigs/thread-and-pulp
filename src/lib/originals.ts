@@ -1,5 +1,7 @@
+import { draftMode } from "next/headers";
 import type Stripe from "stripe";
 import type { Original } from "@/data/site-content";
+import { originals } from "@/data/originals";
 import { getStripe } from "@/lib/stripe";
 
 export interface OriginalStatus {
@@ -60,4 +62,27 @@ export function formatPrice(cents: number): string {
     currency: "USD",
     minimumFractionDigits: cents % 100 === 0 ? 0 : 2,
   }).format(cents / 100);
+}
+
+export interface Listing {
+  original: Original;
+  status: OriginalStatus;
+}
+
+// Published listings (plus unpublished ones in Draft Mode), available pieces
+// first and newest first within each group, then sold pieces.
+export async function getListings(): Promise<Listing[]> {
+  const { isEnabled } = await draftMode();
+  const visible = originals.filter((o) => o.published || isEnabled);
+  const listings = await Promise.all(
+    visible.map(async (original) => ({
+      original,
+      status: await getOriginalStatus(original),
+    })),
+  );
+  return listings.sort(
+    (a, b) =>
+      Number(a.status.sold) - Number(b.status.sold) ||
+      b.original.createdAt.localeCompare(a.original.createdAt),
+  );
 }

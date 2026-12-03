@@ -1,20 +1,25 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { draftMode } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import BuyButton from "@/components/BuyButton";
+import OriginalCard from "@/components/OriginalCard";
+import OriginalGallery from "@/components/OriginalGallery";
 import { getOriginalBySlug, originals } from "@/data/originals";
-import { formatPrice, getOriginalStatus } from "@/lib/originals";
+import { formatPrice, getListings, getOriginalStatus } from "@/lib/originals";
 import { US_SHIPPING_CENTS } from "@/lib/shipping";
 
 // On-demand revalidation comes from the Stripe webhook; this is a fallback.
 export const revalidate = 3600;
-export const dynamicParams = false;
 
+// Unpublished slugs aren't prerendered; they render on demand in Draft Mode
+// and 404 otherwise.
 export function generateStaticParams() {
-  return originals.map((original) => ({ slug: original.slug }));
+  return originals
+    .filter((original) => original.published)
+    .map((original) => ({ slug: original.slug }));
 }
 
 export async function generateMetadata({
@@ -25,6 +30,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const original = getOriginalBySlug(slug);
   if (!original) return {};
+  if (!original.published && !(await draftMode()).isEnabled) return {};
 
   const path = `/originals/${original.slug}`;
   const image = original.images[0];
@@ -32,6 +38,7 @@ export async function generateMetadata({
     title: original.seoTitle,
     description: original.metaDescription,
     alternates: { canonical: path },
+    robots: original.published ? undefined : { index: false, follow: false },
     openGraph: {
       title: original.seoTitle,
       description: original.metaDescription,
@@ -50,8 +57,15 @@ export default async function OriginalPage({
   const { slug } = await params;
   const original = getOriginalBySlug(slug);
   if (!original) notFound();
+  if (!original.published && !(await draftMode()).isEnabled) notFound();
 
-  const status = await getOriginalStatus(original);
+  const [status, listings] = await Promise.all([
+    getOriginalStatus(original),
+    getListings(),
+  ]);
+  const others = listings
+    .filter(({ original: o }) => o.slug !== original.slug)
+    .slice(0, 3);
 
   return (
     <div id="top">
@@ -65,29 +79,10 @@ export default async function OriginalPage({
             ← All originals
           </Link>
 
-          <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-16">
-            <div className="space-y-8">
-              {original.images.map((image, index) => (
-                <figure key={image.src}>
-                  <div className="border border-sand/50 bg-oatmeal/60 p-2.5 shadow-[0_1px_6px_rgba(102,81,66,0.07)]">
-                    {/* Natural aspect ratio so the artwork is never cropped. */}
-                    <Image
-                      src={image.src}
-                      alt={image.alt}
-                      width={image.width}
-                      height={image.height}
-                      priority={index === 0}
-                      sizes="(min-width: 1024px) 50vw, 100vw"
-                      className="h-auto w-full"
-                    />
-                  </div>
-                  {image.caption && (
-                    <figcaption className="mt-3 font-serif text-sm italic text-taupe">
-                      {image.caption}
-                    </figcaption>
-                  )}
-                </figure>
-              ))}
+          {/* Phone order: gallery, title, details, price + Buy, description. */}
+          <div className="mt-8 grid gap-x-16 gap-y-8 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:items-start">
+            <div className="lg:row-span-2">
+              <OriginalGallery images={original.images} />
             </div>
 
             <div>
@@ -116,13 +111,7 @@ export default async function OriginalPage({
                 <dd className="text-soft-brown">Within the United States</dd>
               </dl>
 
-              <div className="mt-8 space-y-5 text-lg leading-relaxed text-soft-brown">
-                {original.description.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-              </div>
-
-              <div className="mt-10">
+              <div className="mt-8">
                 {status.sold ? (
                   <p className="inline-block border border-sand px-6 py-3 font-sans text-xs uppercase tracking-[0.18em] text-taupe">
                     Sold
@@ -147,7 +136,49 @@ export default async function OriginalPage({
                 )}
               </div>
             </div>
+
+            <div className="space-y-5 text-lg leading-relaxed text-soft-brown">
+              {original.description.map((block) => {
+                const text = typeof block === "string" ? block : block.italic;
+                return typeof block === "string" ? (
+                  <p key={text}>{text}</p>
+                ) : (
+                  <p key={text} className="italic">
+                    {text}
+                  </p>
+                );
+              })}
+            </div>
           </div>
+
+          {others.length > 0 && (
+            <section
+              aria-labelledby="more-originals-heading"
+              className="mt-20 border-t border-sand/60 pt-12"
+            >
+              <div className="flex items-baseline justify-between gap-6">
+                <h2
+                  id="more-originals-heading"
+                  className="font-display text-2xl tracking-tight sm:text-3xl"
+                >
+                  More originals
+                </h2>
+                <Link
+                  href="/originals"
+                  className="font-sans text-xs uppercase tracking-[0.18em] text-olive underline-offset-4 hover:underline"
+                >
+                  View all
+                </Link>
+              </div>
+              <ul className="mt-8 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+                {others.map(({ original: other, status: otherStatus }) => (
+                  <li key={other.slug}>
+                    <OriginalCard original={other} status={otherStatus} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </article>
       </main>
       <SiteFooter />

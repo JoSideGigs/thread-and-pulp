@@ -3,7 +3,7 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import OriginalCard from "@/components/OriginalCard";
 import { originals } from "@/data/originals";
-import { getOriginalStatus } from "@/lib/originals";
+import { getListings } from "@/lib/originals";
 
 // On-demand revalidation comes from the Stripe webhook; this is a fallback.
 export const revalidate = 3600;
@@ -11,6 +11,8 @@ export const revalidate = 3600;
 const title = "Original Paintings | Thread & Pulp Atelier";
 const description =
   "Original, one-of-a-kind paintings by Ashley Webster of Thread & Pulp Atelier. Each piece is available once and ships within the United States.";
+
+const ogImage = (originals.find((o) => o.published) ?? originals[0]).images[0];
 
 export const metadata: Metadata = {
   title,
@@ -21,17 +23,12 @@ export const metadata: Metadata = {
     description,
     type: "website",
     url: "/originals",
-    images: [{ url: originals[0].images[0].src, alt: originals[0].images[0].alt }],
+    images: [{ url: ogImage.src, alt: ogImage.alt }],
   },
 };
 
 export default async function OriginalsPage() {
-  const listings = await Promise.all(
-    originals.map(async (original) => ({
-      original,
-      status: await getOriginalStatus(original),
-    })),
-  );
+  const listings = await getListings();
 
   return (
     <div id="top">
@@ -58,7 +55,7 @@ export default async function OriginalsPage() {
             </p>
           </div>
 
-          <ul className="mt-14 grid gap-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
+          <ul className="mt-14 grid gap-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-10 lg:gap-y-14">
             {listings.map(({ original, status }) => (
               <li key={original.slug}>
                 <OriginalCard original={original} status={status} />

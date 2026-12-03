@@ -32,6 +32,9 @@ export interface OriginalImage {
 
 // Price and sold status are intentionally absent: Stripe is the source of
 // truth for both (see src/lib/originals.ts).
+// A plain string is a paragraph; { italic } renders as an italic line.
+export type DescriptionBlock = string | { italic: string };
+
 export interface Original {
   title: string;
   slug: string;
@@ -41,11 +44,15 @@ export interface Original {
   // Where the artist's signature appears on the piece.
   signature: string;
   // One entry per paragraph.
-  description: string[];
+  description: DescriptionBlock[];
   images: OriginalImage[];
   seoTitle: string;
   metaDescription: string;
   stripeProductId: string;
+  // Unpublished listings are hidden everywhere except in Draft Mode preview.
+  published: boolean;
+  // ISO date; used to sort available pieces newest first.
+  createdAt: string;
 }
 
 export interface FooterLink {

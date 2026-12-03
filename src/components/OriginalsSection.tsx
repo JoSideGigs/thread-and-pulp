@@ -1,15 +1,11 @@
 import Link from "next/link";
-import { originals } from "@/data/originals";
-import { getOriginalStatus } from "@/lib/originals";
+import { getListings } from "@/lib/originals";
 import OriginalCard from "@/components/OriginalCard";
 
 export default async function OriginalsSection() {
-  const listings = await Promise.all(
-    originals.map(async (original) => ({
-      original,
-      status: await getOriginalStatus(original),
-    })),
-  );
+  const listings = (await getListings())
+    .filter(({ status }) => !status.sold)
+    .slice(0, 4);
 
   return (
     <section
@@ -34,13 +30,24 @@ export default async function OriginalsSection() {
         </p>
       </div>
 
-      <ul className="mt-14 grid gap-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
-        {listings.map(({ original, status }) => (
-          <li key={original.slug}>
-            <OriginalCard original={original} status={status} />
-          </li>
-        ))}
-      </ul>
+      {listings.length > 0 ? (
+        <ul className="mt-14 grid gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+          {listings.map(({ original, status }) => (
+            <li key={original.slug}>
+              <OriginalCard
+                original={original}
+                status={status}
+                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+              />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="mt-14 font-serif italic text-taupe">
+          Every painting is currently spoken for. New originals are added
+          regularly.
+        </p>
+      )}
 
       <p className="mt-12">
         <Link
