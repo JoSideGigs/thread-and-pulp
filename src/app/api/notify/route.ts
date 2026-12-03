@@ -56,15 +56,15 @@ export async function POST(request: Request) {
     const { error } = await resend.emails.send({
       from: fromEmail,
       to: toEmail,
-      subject: "New Thread & Pulp launch signup",
+      subject: "New Thread & Pulp studio list signup",
       text: [
-        "A new visitor joined the Thread & Pulp Atelier launch list.",
+        "A new visitor joined the Thread & Pulp Atelier studio list.",
         "",
         "Email:",
         trimmedEmail,
         "",
         "Source:",
-        "Website launch form",
+        "Website studio list form",
       ].join("\n"),
     });
 

@@ -7,9 +7,9 @@ import SiteFooter from "@/components/SiteFooter";
 import BuyButton from "@/components/BuyButton";
 import OriginalCard from "@/components/OriginalCard";
 import OriginalGallery from "@/components/OriginalGallery";
+import ShippingReturns from "@/components/ShippingReturns";
 import { getOriginalBySlug, originals } from "@/data/originals";
 import { formatPrice, getListings, getOriginalStatus } from "@/lib/originals";
-import { US_SHIPPING_CENTS } from "@/lib/shipping";
 
 // On-demand revalidation comes from the Stripe webhook; this is a fallback.
 export const revalidate = 3600;
@@ -122,8 +122,7 @@ export default async function OriginalPage({
                       {formatPrice(status.priceCents)}
                     </p>
                     <p className="mt-2 font-sans text-sm text-soft-brown">
-                      Shipping: {formatPrice(US_SHIPPING_CENTS)} within the
-                      United States
+                      Free shipping within the United States
                     </p>
                     <div className="mt-5">
                       <BuyButton slug={original.slug} />
@@ -150,6 +149,8 @@ export default async function OriginalPage({
               })}
             </div>
           </div>
+
+          <ShippingReturns />
 
           {others.length > 0 && (
             <section

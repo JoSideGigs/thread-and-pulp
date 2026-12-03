@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import OriginalCard from "@/components/OriginalCard";
+import OriginalsGrid from "@/components/OriginalsGrid";
 import { originals } from "@/data/originals";
 import { getListings } from "@/lib/originals";
 
 // On-demand revalidation comes from the Stripe webhook; this is a fallback.
 export const revalidate = 3600;
 
-const title = "Original Paintings | Thread & Pulp Atelier";
+const title = "Original Fine Art | Thread & Pulp Atelier";
 const description =
-  "Original, one-of-a-kind paintings by Ashley Webster of Thread & Pulp Atelier. Each piece is available once and ships within the United States.";
+  "One-of-a-kind original paintings by Ashley Webster exploring color, nature, movement, and the beauty of the painted hand. Each original is available once and ships within the United States.";
 
 const ogImage = (originals.find((o) => o.published) ?? originals[0]).images[0];
 
@@ -47,21 +47,18 @@ export default async function OriginalsPage() {
               id="originals-index-heading"
               className="mt-5 font-display text-4xl tracking-tight sm:text-5xl"
             >
-              Original Paintings
+              Original Fine Art
             </h1>
             <p className="mt-5 text-lg leading-relaxed text-soft-brown">
-              Each painting is made by hand and available once. Sold pieces
-              stay here as a record of the studio’s work.
+              A collection of one-of-a-kind paintings exploring color, nature,
+              movement, and the beauty of the painted hand. Each original is
+              an individual expression of my evolving artistic practice.
             </p>
           </div>
 
-          <ul className="mt-14 grid gap-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-10 lg:gap-y-14">
-            {listings.map(({ original, status }) => (
-              <li key={original.slug}>
-                <OriginalCard original={original} status={status} />
-              </li>
-            ))}
-          </ul>
+          <div className="mt-14">
+            <OriginalsGrid listings={listings} />
+          </div>
         </section>
       </main>
       <SiteFooter />

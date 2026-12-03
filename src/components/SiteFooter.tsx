@@ -16,7 +16,7 @@ export default function SiteFooter() {
             className="h-12 w-auto opacity-90 brightness-0 invert sm:h-14"
           />
           <p className="mt-7 font-sans text-xs uppercase tracking-[0.2em] text-sand">
-            Fine Art • Patterns • Textiles • Home
+            Original Fine Art · Forthcoming Prints &amp; Textile Design
           </p>
           <nav aria-label="Social and contact" className="mt-8">
             <ul className="flex gap-8">

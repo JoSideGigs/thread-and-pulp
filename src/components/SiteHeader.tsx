@@ -33,16 +33,16 @@ export default function SiteHeader() {
           />
         </Link>
 
-        <nav aria-label="Primary" className="hidden md:block">
-          <ul className="flex items-center gap-7">
+        <nav aria-label="Primary" className="hidden lg:block">
+          <ul className="flex items-center gap-6 xl:gap-7">
             {navigation.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   className={
                     item.emphasized
-                      ? "border border-olive/70 px-4 py-2 font-sans text-xs uppercase tracking-[0.15em] text-olive transition-colors hover:bg-olive hover:text-paper"
-                      : "font-sans text-xs uppercase tracking-[0.15em] text-soft-brown/90 underline-offset-4 transition-colors hover:text-deep-brown hover:underline hover:decoration-olive/60"
+                      ? "whitespace-nowrap border border-olive/70 px-4 py-2 font-sans text-xs uppercase tracking-[0.15em] text-olive transition-colors hover:bg-olive hover:text-paper"
+                      : "whitespace-nowrap font-sans text-xs uppercase tracking-[0.15em] text-soft-brown/90 underline-offset-4 transition-colors hover:text-deep-brown hover:underline hover:decoration-olive/60"
                   }
                 >
                   {item.label}
@@ -54,7 +54,7 @@ export default function SiteHeader() {
 
         <button
           type="button"
-          className="inline-flex h-11 w-11 items-center justify-center border border-sand/80 text-soft-brown md:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center border border-sand/80 text-soft-brown lg:hidden"
           aria-expanded={menuOpen}
           aria-controls="mobile-nav"
           onClick={() => setMenuOpen((open) => !open)}
@@ -84,7 +84,7 @@ export default function SiteHeader() {
         <nav
           id="mobile-nav"
           aria-label="Primary"
-          className="border-t border-sand/60 bg-paper md:hidden"
+          className="border-t border-sand/60 bg-paper lg:hidden"
         >
           <ul className="mx-auto max-w-6xl px-6 py-3">
             {navigation.map((item) => (

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getListings } from "@/lib/originals";
-import OriginalCard from "@/components/OriginalCard";
+import OriginalsGrid from "@/components/OriginalsGrid";
 
 export default async function OriginalsSection() {
   const listings = (await getListings())
@@ -16,45 +16,43 @@ export default async function OriginalsSection() {
       <div className="max-w-2xl">
         <p className="flex items-center gap-3 font-sans text-xs uppercase tracking-[0.25em] text-olive">
           <span aria-hidden="true" className="h-px w-8 bg-olive/60" />
-          One of One
+          One of a Kind
         </p>
         <h2
           id="originals-heading"
           className="mt-5 font-display text-3xl tracking-tight sm:text-[2.5rem]"
         >
-          Original Paintings
+          Original Works
         </h2>
         <p className="mt-5 text-lg leading-relaxed text-soft-brown">
-          One-of-a-kind paintings by Ashley, each available once and shipped
-          within the United States.
+          An evolving collection of original paintings, each with its own
+          character, movement, and story. Working in acrylic and watercolor, I
+          explore the expressive possibilities of paint and the individuality
+          of creating something by hand.
         </p>
       </div>
 
-      {listings.length > 0 ? (
-        <ul className="mt-14 grid gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-          {listings.map(({ original, status }) => (
-            <li key={original.slug}>
-              <OriginalCard
-                original={original}
-                status={status}
-                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-              />
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="mt-14 font-serif italic text-taupe">
-          Every painting is currently spoken for. New originals are added
-          regularly.
-        </p>
-      )}
+      <div className="mt-14">
+        {listings.length > 0 ? (
+          <OriginalsGrid
+            listings={listings}
+            columns="sm:grid-cols-2 lg:grid-cols-4 lg:gap-8"
+            sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+          />
+        ) : (
+          <p className="font-serif italic text-taupe">
+            Every painting is currently spoken for. New originals are added
+            regularly.
+          </p>
+        )}
+      </div>
 
       <p className="mt-12">
         <Link
           href="/originals"
           className="font-sans text-xs uppercase tracking-[0.18em] text-olive underline-offset-4 hover:underline"
         >
-          View all originals
+          Explore Original Paintings
         </Link>
       </p>
     </section>

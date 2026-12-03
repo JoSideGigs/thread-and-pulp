@@ -1,10 +1,8 @@
 import SiteHeader from "@/components/SiteHeader";
 import HeroSection from "@/components/HeroSection";
-import CommissionsTeaser from "@/components/CommissionsTeaser";
+import PrintCollectionNote from "@/components/PrintCollectionNote";
 import CollectionGrid from "@/components/CollectionGrid";
-import ProductTypeGrid from "@/components/ProductTypeGrid";
 import OriginalsSection from "@/components/OriginalsSection";
-import PatternFeature from "@/components/PatternFeature";
 import AboutSection from "@/components/AboutSection";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import SiteFooter from "@/components/SiteFooter";
@@ -18,12 +16,10 @@ export default function Home() {
       <SiteHeader />
       <main>
         <HeroSection />
-        <CommissionsTeaser />
-        <CollectionGrid />
-        <ProductTypeGrid />
         <OriginalsSection />
-        <PatternFeature />
         <AboutSection />
+        <PrintCollectionNote />
+        <CollectionGrid />
         <NewsletterSignup />
       </main>
       <SiteFooter />

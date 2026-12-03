@@ -21,20 +21,20 @@ export const metadata: Metadata = {
     icon: "/images/TPA_Favicon_TP_Monogram.png",
     apple: "/images/TPA_Favicon_TP_Monogram.png",
   },
-  title: "Thread & Pulp Atelier | Original Watercolors, Patterns & Home",
+  title: "Thread & Pulp Atelier | Original Fine Art by Ashley Webster",
   description:
-    "Thread & Pulp Atelier is Ashley Webster’s watercolor studio creating original art, timeless patterns, textiles, and thoughtfully made pieces for the home.",
+    "Discover original fine art from Thread & Pulp Atelier, an independent artist-led studio working in acrylic and watercolor. Explore available original paintings and preview forthcoming print and textile collections.",
   openGraph: {
-    title: "Thread & Pulp Atelier | Original Watercolors, Patterns & Home",
+    title: "Thread & Pulp Atelier | Original Fine Art by Ashley Webster",
     description:
-      "Thread & Pulp Atelier is Ashley Webster’s watercolor studio creating original art, timeless patterns, textiles, and thoughtfully made pieces for the home.",
+      "Discover original fine art from Thread & Pulp Atelier, an independent artist-led studio working in acrylic and watercolor. Explore available original paintings and preview forthcoming print and textile collections.",
     type: "website",
     images: [
       {
-        url: "/images/TPA_Bramble_Blackberry01_StyledFlatLay_v01.png",
-        width: 1536,
-        height: 1024,
-        alt: "Original blackberry watercolor painting on handmade paper, resting on linen in warm light.",
+        url: "/images/in-her-own-time-main-v2.jpg",
+        width: 1524,
+        height: 1202,
+        alt: "Original acrylic painting of an ivory and blush Southern magnolia in full bloom with two buds, on a muted blue ground.",
       },
     ],
   },

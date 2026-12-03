@@ -12,14 +12,7 @@ export interface Collection {
   description: string;
   image?: string;
   imageAlt?: string;
-  status: "Opening Soon";
-}
-
-export interface ProductType {
-  name: string;
-  description: string;
-  image?: string;
-  status: "Available at Launch";
+  status: "Currently in development";
 }
 
 export interface OriginalImage {
@@ -68,18 +61,12 @@ export const brandLogo = {
 };
 
 export const navigation: NavItem[] = [
-  { label: "Collections", href: "/#collections" },
   { label: "Originals", href: "/originals" },
+  { label: "Textile Studio", href: "/#textile-studio" },
   { label: "Commissions", href: "/commissions" },
-  { label: "Patterns & Textiles", href: "/#patterns" },
   { label: "About", href: "/#about" },
-  { label: "Notify Me", href: "/#notify", emphasized: true },
+  { label: "Join the Studio List", href: "/#notify", emphasized: true },
 ];
-
-export const heroImage = {
-  image: "/images/TPA_Bramble_Blackberry01_StyledFlatLay_v01.png",
-  alt: "Original blackberry watercolor on deckle-edged handmade paper, laid on natural linen beside a fine brush and ceramic dish in warm window light.",
-};
 
 export const collections: Collection[] = [
   {
@@ -89,7 +76,7 @@ export const collections: Collection[] = [
     image: "/images/TPA_ChinaCabinet_Vase01.png",
     imageAlt:
       "Framed watercolor of a blue-and-white chinoiserie ginger jar painted with peonies and flowering branches, hung on a sunlit plaster wall.",
-    status: "Opening Soon",
+    status: "Currently in development",
   },
   {
     name: "Little Miss Teacup",
@@ -98,7 +85,7 @@ export const collections: Collection[] = [
     image: "/images/TPA_LittleMiss_teacup01.png",
     imageAlt:
       "Watercolor painting of a scalloped teacup and saucer scattered with pink rosebuds and blue forget-me-nots, resting on soft linen beside color swatches.",
-    status: "Opening Soon",
+    status: "Currently in development",
   },
   {
     name: "Southern Waters",
@@ -107,7 +94,7 @@ export const collections: Collection[] = [
     image: "/images/TPA_SouthernWaters_FishingBobberSet01_StyledFlatLay_v01.png",
     imageAlt:
       "Set of three watercolor studies of vintage fishing bobbers in red, navy, green, and yellow, laid out on soft cream linen beside dried flowers.",
-    status: "Opening Soon",
+    status: "Currently in development",
   },
   {
     name: "The Bramble Collection",
@@ -116,34 +103,7 @@ export const collections: Collection[] = [
     image: "/images/TPA_Bramble_BlackberryPattern01_TablescapeMockup_v01.png",
     imageAlt:
       "Outdoor table set with a blackberry-and-blossom patterned runner and napkins, cream dishes, a bowl of fresh blackberries, and garden flowers.",
-    status: "Opening Soon",
-  },
-];
-
-export const productTypes: ProductType[] = [
-  {
-    name: "Original Paintings",
-    description:
-      "One-of-a-kind watercolor paintings created by Ashley in the studio.",
-    status: "Available at Launch",
-  },
-  {
-    name: "Art Prints",
-    description:
-      "Archival reproductions designed to preserve the softness and detail of the original painting.",
-    status: "Available at Launch",
-  },
-  {
-    name: "Patterns & Textiles",
-    description:
-      "Hand-painted motifs translated into repeating patterns, fabric, wallpaper, and linens.",
-    status: "Available at Launch",
-  },
-  {
-    name: "Home Goods",
-    description:
-      "Artful pieces for the table, bedroom, kitchen, and collected home.",
-    status: "Available at Launch",
+    status: "Currently in development",
   },
 ];
 
@@ -164,18 +124,11 @@ export const commissionSteps = [
   },
 ];
 
-export const patternFeatureImage = {
-  image: "/images/TPA_SouthernWaters_FishingBobberPattern01_BedroomMockup_v01.png",
-  alt: "Bedroom styled with fishing-bobber patterned curtains and pillow shams, a navy quilt on a wooden bed, and a framed fish painting on the wall.",
-};
-
-export const aboutImage = {
-  image: "/images/TPA_Studio_YellowBellPepper01_StyledProcess_v01.png",
-  alt: "Three views of a yellow bell pepper watercolor in progress in the studio, surrounded by paint palettes, brushes, and linen.",
-};
+// Public studio contact address, used for mailto links.
+export const contactEmail = "threadandpulpatelier@gmail.com";
 
 export const footerLinks: FooterLink[] = [
   { label: "Instagram", href: "#" },
   { label: "Pinterest", href: "#" },
-  { label: "Email", href: "#" },
+  { label: "Email", href: `mailto:${contactEmail}` },
 ];

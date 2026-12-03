@@ -65,24 +65,29 @@ function CollectionCard({
 export default function CollectionGrid() {
   return (
     <section
-      id="collections"
+      id="textile-studio"
       aria-labelledby="collections-heading"
       className="mx-auto max-w-6xl px-6 pb-16 pt-14 lg:px-8 lg:pb-20 lg:pt-16"
     >
       <div className="max-w-2xl">
         <p className="flex items-center gap-3 font-sans text-xs uppercase tracking-[0.25em] text-olive">
           <span aria-hidden="true" className="h-px w-8 bg-olive/60" />
-          The First Collections
+          A Glimpse of What’s to Come
         </p>
         <h2
           id="collections-heading"
           className="mt-5 font-display text-3xl tracking-tight sm:text-[2.5rem]"
         >
-          Shop by Collection
+          The Textile Studio
         </h2>
+        <p className="mt-3 font-serif text-xl italic text-taupe">
+          From the painted page to the collected home.
+        </p>
         <p className="mt-5 text-lg leading-relaxed text-soft-brown">
-          Each collection begins with original watercolor paintings and grows
-          into art, pattern, and pieces for the home.
+          An evolving collection of hand-painted designs, thoughtfully
+          translated into fabrics, wallpaper, and textiles for everyday
+          living. The Textile Studio is an extension of my artistic practice
+          and is currently in development.
         </p>
       </div>
 

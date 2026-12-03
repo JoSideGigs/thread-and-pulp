@@ -67,11 +67,12 @@ export default function NewsletterSignup() {
             id="notify-heading"
             className="font-display text-3xl leading-snug tracking-tight"
           >
-            Be first to know when the <em>studio opens</em>.
+            Letters from the <em>Atelier</em>
           </h2>
           <p className="mt-5 leading-relaxed text-soft-brown">
-            Join the studio list for launch announcements, original artwork
-            releases, and first looks at new collections.
+            An occasional note from the studio, sharing new paintings, works
+            in progress, collection previews, and the stories behind the
+            artwork.
           </p>
 
           <div aria-live="polite">
@@ -81,7 +82,8 @@ export default function NewsletterSignup() {
                   You’re on the studio list.
                 </p>
                 <p className="mt-2 text-soft-brown">
-                  We’ll let you know when Thread &amp; Pulp Atelier opens.
+                  Thank you for joining. I’ll share new paintings and news
+                  from the studio.
                 </p>
               </div>
             ) : (
@@ -118,7 +120,7 @@ export default function NewsletterSignup() {
                     disabled={isSubmitting}
                     className="border border-soft-brown px-7 py-3 font-sans text-xs uppercase tracking-[0.18em] text-deep-brown transition-colors hover:border-olive hover:bg-olive hover:text-paper disabled:cursor-wait disabled:opacity-60 disabled:hover:border-soft-brown disabled:hover:bg-transparent disabled:hover:text-deep-brown"
                   >
-                    {isSubmitting ? "Sending…" : "Notify Me"}
+                    {isSubmitting ? "Sending…" : "Join the Studio List"}
                   </button>
                 </div>
                 {status.state === "error" && (
@@ -134,8 +136,8 @@ export default function NewsletterSignup() {
           </div>
 
           <p className="mt-7 font-sans text-xs leading-relaxed text-taupe">
-            No spam. Just collection launches, original artwork releases, and
-            studio notes.
+            No spam. Just new artwork, studio notes, and previews of what’s
+            coming.
           </p>
         </div>
       </div>
