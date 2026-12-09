@@ -50,6 +50,9 @@ export interface Original {
   seoTitle: string;
   metaDescription: string;
   tags: string[];
+  // Optional classification shown in the details list, e.g. "Botanical Still
+  // Life". Display only; there is no category page.
+  category?: string;
   // Slug of the collection this piece belongs to (see src/data/collections.ts).
   collection?: string;
   // Slugs of hand-picked related pieces; falls back to the automatic row.

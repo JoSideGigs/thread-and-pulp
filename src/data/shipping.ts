@@ -2,6 +2,7 @@
 // side first, e.g. "8x10".
 const SHIPPING_CENTS_BY_SIZE: Record<string, number> = {
   "8x10": 1295,
+  "11x14": 1695,
   "12x12": 1695,
   "16x20": 2495,
 };

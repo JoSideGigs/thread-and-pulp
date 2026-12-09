@@ -131,6 +131,14 @@ export default async function OriginalPage({
                 <dd className="text-soft-brown">{original.dimensions}</dd>
                 <dt className="uppercase tracking-[0.15em] text-taupe">Orientation</dt>
                 <dd className="text-soft-brown">{original.orientation}</dd>
+                {original.category && (
+                  <>
+                    <dt className="uppercase tracking-[0.15em] text-taupe">
+                      Category
+                    </dt>
+                    <dd className="text-soft-brown">{original.category}</dd>
+                  </>
+                )}
                 {collection && (
                   <>
                     <dt className="uppercase tracking-[0.15em] text-taupe">
