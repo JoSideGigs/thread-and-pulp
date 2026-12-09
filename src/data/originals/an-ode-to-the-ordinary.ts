@@ -51,6 +51,6 @@ export const anOdeToTheOrdinary: Original = {
     sandbox: "prod_VmOhG9mDzRQnUO",
     live: "prod_VmOVWXRM0n1CHj",
   },
-  published: false,
-  createdAt: "2026-12-09",
+  published: true,
+  createdAt: "2026-12-10",
 };

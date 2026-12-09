@@ -48,6 +48,6 @@ export const gatheredInGrace: Original = {
     sandbox: "prod_VmOgKTkBt7OwXW",
     live: "prod_VmOTT3Ge8a74Uz",
   },
-  published: false,
-  createdAt: "2026-12-09",
+  published: true,
+  createdAt: "2026-12-10",
 };
