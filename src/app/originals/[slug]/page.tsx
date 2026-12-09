@@ -7,6 +7,7 @@ import SiteFooter from "@/components/SiteFooter";
 import BuyButton from "@/components/BuyButton";
 import OriginalCard from "@/components/OriginalCard";
 import OriginalGallery from "@/components/OriginalGallery";
+import { collectionPath, getCollection } from "@/data/collections";
 import ShippingReturns from "@/components/ShippingReturns";
 import { getOriginalBySlug, originals } from "@/data/originals";
 import { formatPrice, getListings, getOriginalStatus } from "@/lib/originals";
@@ -63,9 +64,19 @@ export default async function OriginalPage({
     getOriginalStatus(original),
     getListings(),
   ]);
-  const others = listings
-    .filter(({ original: o }) => o.slug !== original.slug)
-    .slice(0, 3);
+  const collection = original.collection
+    ? getCollection(original.collection)
+    : undefined;
+  // Hand-picked pairings win over the automatic row. Unpublished pieces drop
+  // out of the pairings unless Draft Mode is on (getListings handles that).
+  const others = original.related
+    ? original.related.flatMap((relatedSlug) => {
+        const match = listings.find(({ original: o }) => o.slug === relatedSlug);
+        return match ? [match] : [];
+      })
+    : listings
+        .filter(({ original: o }) => o.slug !== original.slug)
+        .slice(0, 3);
 
   return (
     <div id="top">
@@ -97,28 +108,57 @@ export default async function OriginalPage({
               </p>
 
               <dl className="mt-8 grid grid-cols-[auto_1fr] gap-x-8 gap-y-2 border-y border-sand/60 py-5 font-sans text-sm">
+                <dt className="uppercase tracking-[0.15em] text-taupe">Artist</dt>
+                <dd className="text-soft-brown">Ashley Webster</dd>
                 <dt className="uppercase tracking-[0.15em] text-taupe">Medium</dt>
                 <dd className="text-soft-brown">{original.medium}</dd>
                 <dt className="uppercase tracking-[0.15em] text-taupe">Size</dt>
                 <dd className="text-soft-brown">{original.dimensions}</dd>
+                <dt className="uppercase tracking-[0.15em] text-taupe">Orientation</dt>
+                <dd className="text-soft-brown">{original.orientation}</dd>
+                {collection && (
+                  <>
+                    <dt className="uppercase tracking-[0.15em] text-taupe">
+                      Collection
+                    </dt>
+                    <dd className="text-soft-brown">
+                      <Link
+                        href={collectionPath(collection.slug)}
+                        className="underline underline-offset-4 hover:text-olive"
+                      >
+                        {collection.title}
+                      </Link>
+                    </dd>
+                  </>
+                )}
+                <dt className="uppercase tracking-[0.15em] text-taupe">Year</dt>
+                <dd className="text-soft-brown">{original.year}</dd>
                 <dt className="uppercase tracking-[0.15em] text-taupe">Framing</dt>
-                <dd className="text-soft-brown">
-                  {original.framed ? "Framed" : "Unframed"}
-                </dd>
+                <dd className="text-soft-brown">{original.framed ? "Framed" : "Unframed"}</dd>
                 <dt className="uppercase tracking-[0.15em] text-taupe">Signed</dt>
                 <dd className="text-soft-brown">{original.signature}</dd>
                 <dt className="uppercase tracking-[0.15em] text-taupe">Ships</dt>
                 <dd className="text-soft-brown">Within the United States</dd>
               </dl>
+              <p className="mt-4 font-serif text-base italic text-soft-brown">
+                This is an original, hand-painted work of art, not a print or
+                reproduction.
+              </p>
 
               <div className="mt-8">
                 {status.sold ? (
                   <p className="inline-block border border-sand px-6 py-3 font-sans text-xs uppercase tracking-[0.18em] text-taupe">
-                    Sold
+                    Collected
+                    <span className="sr-only">
+                      . This original has been sold and is no longer available.
+                    </span>
                   </p>
                 ) : status.purchasable && status.priceCents !== null ? (
                   <>
-                    <p className="font-display text-3xl tracking-tight">
+                    <p className="font-sans text-xs uppercase tracking-[0.18em] text-olive">
+                      Available Original
+                    </p>
+                    <p className="mt-2 font-display text-3xl tracking-tight">
                       {formatPrice(status.priceCents)}
                     </p>
                     <p className="mt-2 font-sans text-sm text-soft-brown">
@@ -162,13 +202,13 @@ export default async function OriginalPage({
                   id="more-originals-heading"
                   className="font-display text-2xl tracking-tight sm:text-3xl"
                 >
-                  More originals
+                  {collection ? `More from ${collection.title}` : "More originals"}
                 </h2>
                 <Link
-                  href="/originals"
+                  href={collection ? collectionPath(collection.slug) : "/originals"}
                   className="font-sans text-xs uppercase tracking-[0.18em] text-olive underline-offset-4 hover:underline"
                 >
-                  View all
+                  {collection ? "View the collection" : "View all"}
                 </Link>
               </div>
               <ul className="mt-8 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">

@@ -7,24 +7,23 @@ export const aCertainCharm: Original = {
   dimensions: "12 × 12 in",
   framed: false,
   signature: "Signed by the artist before shipping",
+  subject: "White Magnolia",
+  orientation: "Square",
+  year: 2026,
+  sku: "TPA-AGS-007",
+  shortDescription:
+    "An elegant ivory magnolia with winding branches and green leaves extending beyond a deep plum color block on lavender.",
   description: [
-    {
-      italic:
-        "Some things have a way of catching your eye without ever asking for attention.",
-    },
-    "A Certain Charm captures the timeless elegance of a Southern magnolia with a playful, contemporary twist.",
-    "Soft ivory petals unfold among graceful branches, delicate buds, and rich green foliage, set against a lovely lavender background and a contrasting deep plum color block.",
-    "The magnolia's organic forms extend naturally beyond the structured background, bringing together classic botanical beauty and modern composition. Gentle brushwork, subtle texture, and thoughtful details give the painting a sense of warmth, personality, and quiet sophistication.",
-    "Romantic yet confident, refined yet a little whimsical, A Certain Charm celebrates the beauty of individuality and the effortless elegance of being entirely yourself.",
-    { italic: "Because the loveliest things never have to try too hard." },
-    "Painted by hand in acrylic on stretched canvas. This is the original, and there is only one. Sold unframed, ready for the frame of your choice.",
+    "A luminous ivory magnolia unfolds against a deep plum color block, framed by a soft lavender background. Winding branches, unopened buds and rich green leaves extend beyond the geometric boundaries, creating a balance between traditional botanical beauty and contemporary composition.",
+    "A Certain Charm captures the timeless elegance of the magnolia with an unexpected touch of color and whimsy. Gentle curves and expressive brushwork soften the structured background, giving this familiar Southern bloom a personality all its own.",
+    "An original acrylic painting from the A Garden of Small Things collection.",
   ],
   images: [
     {
-      src: "/images/a-certain-charm-main-v2.jpg",
-      alt: "Original acrylic painting of an ivory Southern magnolia with green leaves and buds against lavender and deep plum geometric backgrounds, by Ashley Webster.",
-      width: 1244,
-      height: 1268,
+      src: "/images/a-certain-charm-magnolia-original-acrylic-thread-and-pulp-atelier.jpg",
+      alt: "Original square acrylic painting of a white magnolia with green leaves and buds extending beyond a dark purple color block on a lavender background by Ashley Webster.",
+      width: 1586,
+      height: 1600,
     },
     {
       src: "/images/a-certain-charm-alt-1.jpg",
@@ -46,9 +45,22 @@ export const aCertainCharm: Original = {
       caption: "Shown framed for illustration. Sold unframed.",
     },
   ],
-  seoTitle: "A Certain Charm | Thread & Pulp Atelier",
+  seoTitle:
+    "A Certain Charm | White Magnolia Original Acrylic Painting | Thread & Pulp Atelier",
   metaDescription:
-    "Discover A Certain Charm, an original 12 × 12 acrylic magnolia painting by Ashley Webster. Ivory blossoms, lavender tones, and timeless botanical beauty.",
+    "A Certain Charm is an original 12 × 12 acrylic magnolia painting featuring ivory flowers, green foliage and lavender and plum color blocking.",
+  tags: [
+    "Magnolia",
+    "Purple",
+    "Lavender",
+    "Ivory",
+    "Color Block",
+    "Southern Botanical",
+    "Floral Art",
+    "Original Acrylic",
+  ],
+  collection: "a-garden-of-small-things",
+  related: ["for-the-joy-of-it", "in-her-own-time"],
   stripeProductId: "prod_VjtFkGhHmlCLan",
   published: true,
   createdAt: "2026-12-02",

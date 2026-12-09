@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import OriginalsGrid from "@/components/OriginalsGrid";
+import Link from "next/link";
+import { collectionPath, gardenOfSmallThings } from "@/data/collections";
 import { originals } from "@/data/originals";
 import { getListings } from "@/lib/originals";
 
@@ -55,6 +57,22 @@ export default async function OriginalsPage() {
               an individual expression of my evolving artistic practice.
             </p>
           </div>
+
+          <aside
+            aria-label="Collection"
+            className="mt-10 flex flex-col gap-3 border-y border-sand/60 py-5 sm:flex-row sm:items-baseline sm:justify-between"
+          >
+            <p className="font-serif text-lg italic text-soft-brown">
+              New: {gardenOfSmallThings.title}, eight original botanical
+              paintings.
+            </p>
+            <Link
+              href={collectionPath(gardenOfSmallThings.slug)}
+              className="font-sans text-xs uppercase tracking-[0.18em] text-olive underline-offset-4 hover:underline"
+            >
+              View the collection
+            </Link>
+          </aside>
 
           <div className="mt-14">
             <OriginalsGrid listings={listings} />

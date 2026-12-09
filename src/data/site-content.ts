@@ -31,16 +31,27 @@ export type DescriptionBlock = string | { italic: string };
 export interface Original {
   title: string;
   slug: string;
+  // What the painting depicts, e.g. "Lily of the Valley".
+  subject: string;
   medium: string;
   dimensions: string;
+  orientation: string;
+  year: number;
+  sku: string;
   framed: boolean;
   // Where the artist's signature appears on the piece.
   signature: string;
+  shortDescription: string;
   // One entry per paragraph.
   description: DescriptionBlock[];
   images: OriginalImage[];
   seoTitle: string;
   metaDescription: string;
+  tags: string[];
+  // Slug of the collection this piece belongs to (see src/data/collections.ts).
+  collection?: string;
+  // Slugs of hand-picked related pieces; falls back to the automatic row.
+  related?: string[];
   stripeProductId: string;
   // Unpublished listings are hidden everywhere except in Draft Mode preview.
   published: boolean;

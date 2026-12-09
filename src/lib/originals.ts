@@ -2,6 +2,7 @@ import { draftMode } from "next/headers";
 import type Stripe from "stripe";
 import type { Original } from "@/data/site-content";
 import { originals } from "@/data/originals";
+import type { OriginalsCollection } from "@/data/collections";
 import { getStripe } from "@/lib/stripe";
 
 export interface OriginalStatus {
@@ -85,4 +86,16 @@ export async function getListings(): Promise<Listing[]> {
       Number(a.status.sold) - Number(b.status.sold) ||
       b.original.createdAt.localeCompare(a.original.createdAt),
   );
+}
+
+// A collection's pieces in the collection's own order. Unpublished pieces are
+// included only in Draft Mode, because they come from getListings().
+export async function getCollectionListings(
+  collection: OriginalsCollection,
+): Promise<Listing[]> {
+  const listings = await getListings();
+  return collection.pieces.flatMap((slug) => {
+    const listing = listings.find(({ original }) => original.slug === slug);
+    return listing ? [listing] : [];
+  });
 }

@@ -20,7 +20,7 @@ export default function OriginalCard({
     <Link
       href={`/originals/${original.slug}`}
       className="group block"
-      aria-label={`${original.title}${status.sold ? " (sold)" : ""}`}
+      aria-label={`${original.title}${status.sold ? " (sold, no longer available)" : ""}`}
     >
       {/* Uniform square tile; contain keeps the whole painting in view. */}
       <div className="border border-sand/50 bg-paper shadow-[0_1px_6px_rgba(102,81,66,0.07)]">
@@ -45,7 +45,7 @@ export default function OriginalCard({
       <p className="mt-3 inline-flex items-center gap-2 font-sans text-sm uppercase tracking-[0.18em] text-deep-brown">
         <span aria-hidden="true" className="h-1 w-1 rounded-full bg-olive" />
         {status.sold
-          ? "Sold"
+          ? "Collected"
           : status.priceCents !== null
             ? formatPrice(status.priceCents)
             : "View piece"}

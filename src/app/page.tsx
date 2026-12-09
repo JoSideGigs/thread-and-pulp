@@ -2,6 +2,7 @@ import SiteHeader from "@/components/SiteHeader";
 import HeroSection from "@/components/HeroSection";
 import PrintCollectionNote from "@/components/PrintCollectionNote";
 import CollectionGrid from "@/components/CollectionGrid";
+import GardenFeature from "@/components/GardenFeature";
 import OriginalsSection from "@/components/OriginalsSection";
 import AboutSection from "@/components/AboutSection";
 import NewsletterSignup from "@/components/NewsletterSignup";
@@ -16,6 +17,7 @@ export default function Home() {
       <SiteHeader />
       <main>
         <HeroSection />
+        <GardenFeature />
         <OriginalsSection />
         <AboutSection />
         <PrintCollectionNote />
