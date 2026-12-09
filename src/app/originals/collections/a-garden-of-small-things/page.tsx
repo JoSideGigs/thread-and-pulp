@@ -24,7 +24,20 @@ export const metadata: Metadata = {
     description: collection.metaDescription,
     type: "website",
     url: path,
-    images: [{ url: ogImage.src, alt: ogImage.alt }],
+    images: [
+      {
+        url: ogImage.src,
+        width: ogImage.width,
+        height: ogImage.height,
+        alt: ogImage.alt,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: collection.seoTitle,
+    description: collection.metaDescription,
+    images: [ogImage.src],
   },
 };
 

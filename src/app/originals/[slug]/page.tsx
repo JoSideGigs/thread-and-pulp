@@ -8,6 +8,7 @@ import BuyButton from "@/components/BuyButton";
 import OriginalCard from "@/components/OriginalCard";
 import OriginalGallery from "@/components/OriginalGallery";
 import { collectionPath, getCollection } from "@/data/collections";
+import ProductJsonLd from "@/components/ProductJsonLd";
 import ShippingReturns from "@/components/ShippingReturns";
 import { getOriginalBySlug, originals } from "@/data/originals";
 import { formatPrice, getListings, getOriginalStatus } from "@/lib/originals";
@@ -45,7 +46,20 @@ export async function generateMetadata({
       description: original.metaDescription,
       type: "website",
       url: path,
-      images: [{ url: image.src, alt: image.alt }],
+      images: [
+        {
+          url: image.src,
+          width: image.width,
+          height: image.height,
+          alt: image.alt,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: original.seoTitle,
+      description: original.metaDescription,
+      images: [image.src],
     },
   };
 }
@@ -82,6 +96,7 @@ export default async function OriginalPage({
     <div id="top">
       <SiteHeader />
       <main>
+        <ProductJsonLd original={original} status={status} />
         <article className="mx-auto max-w-6xl px-6 py-12 lg:px-8 lg:py-16">
           <Link
             href="/originals"

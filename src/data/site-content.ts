@@ -138,6 +138,8 @@ export const commissionSteps = [
 ];
 
 // Public studio contact address, used for mailto links.
+export const siteUrl = "https://threadandpulp.com";
+
 export const contactEmail = "threadandpulpatelier@gmail.com";
 
 export const footerLinks: FooterLink[] = [
