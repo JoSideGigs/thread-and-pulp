@@ -36,6 +36,6 @@ export const aLittleDaydream: Original = {
     sandbox: "prod_VmNLCRk1vcnK8X",
     live: "prod_VmNW59fPieHklt",
   },
-  published: false,
+  published: true,
   createdAt: "2026-12-09",
 };

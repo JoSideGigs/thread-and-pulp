@@ -36,6 +36,6 @@ export const sweetNothings: Original = {
     sandbox: "prod_VmNLOCJRPXHPKO",
     live: "prod_VmNYkCVxCsWetD",
   },
-  published: false,
+  published: true,
   createdAt: "2026-12-09",
 };

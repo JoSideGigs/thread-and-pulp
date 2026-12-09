@@ -36,6 +36,6 @@ export const inFullGlory: Original = {
     sandbox: "prod_VmNLRxjOPOHqV1",
     live: "prod_VmNZMsyjQklMrW",
   },
-  published: false,
+  published: true,
   createdAt: "2026-12-09",
 };

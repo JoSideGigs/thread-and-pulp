@@ -37,6 +37,6 @@ export const forTheJoyOfIt: Original = {
     sandbox: "prod_VmNL3BdAlQy0hP",
     live: "prod_VmNZisrUoybV3X",
   },
-  published: false,
+  published: true,
   createdAt: "2026-12-09",
 };

@@ -36,6 +36,6 @@ export const aLittleFlutter: Original = {
     sandbox: "prod_VmNLvd2K44gv9q",
     live: "prod_VmNYaKilRnEWXw",
   },
-  published: false,
+  published: true,
   createdAt: "2026-12-09",
 };
