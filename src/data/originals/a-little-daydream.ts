@@ -32,7 +32,10 @@ export const aLittleDaydream: Original = {
   tags: ["Anemone","Blue","Ivory","Botanical Art","Floral Art","Original Acrylic","Small Works"],
   collection: "a-garden-of-small-things",
   related: ["a-quiet-grace","in-full-glory"],
-  stripeProductId: "prod_VmNLCRk1vcnK8X",
+  stripeProductIds: {
+    sandbox: "prod_VmNLCRk1vcnK8X",
+    live: "prod_VmNW59fPieHklt",
+  },
   published: false,
   createdAt: "2026-12-09",
 };

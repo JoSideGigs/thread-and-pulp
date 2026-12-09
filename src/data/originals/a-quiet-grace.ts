@@ -32,7 +32,10 @@ export const aQuietGrace: Original = {
   tags: ["Lily of the Valley","Green","Ivory","Botanical Art","Floral Art","Original Acrylic","Small Works"],
   collection: "a-garden-of-small-things",
   related: ["a-little-daydream","sweet-nothings"],
-  stripeProductId: "prod_VmNLq4QaGfEZr6",
+  stripeProductIds: {
+    sandbox: "prod_VmNLq4QaGfEZr6",
+    live: "prod_VmNVq4WKSnsYBB",
+  },
   published: false,
   createdAt: "2026-12-09",
 };

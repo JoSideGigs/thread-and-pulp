@@ -32,7 +32,10 @@ export const inFullGlory: Original = {
   tags: ["Iris","Bearded Iris","Blue","Yellow","Ivory","Botanical Art","Floral Art","Original Acrylic","Small Works"],
   collection: "a-garden-of-small-things",
   related: ["a-little-flutter","in-her-own-time"],
-  stripeProductId: "prod_VmNLRxjOPOHqV1",
+  stripeProductIds: {
+    sandbox: "prod_VmNLRxjOPOHqV1",
+    live: "prod_VmNZMsyjQklMrW",
+  },
   published: false,
   createdAt: "2026-12-09",
 };

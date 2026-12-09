@@ -2,7 +2,7 @@ import { draftMode } from "next/headers";
 import { NextResponse, type NextRequest } from "next/server";
 import { getOriginalBySlug } from "@/data/originals";
 import { getDefaultPrice, isSold } from "@/lib/originals";
-import { getStripe } from "@/lib/stripe";
+import { getProductId, getStripe } from "@/lib/stripe";
 
 const UNAVAILABLE_MESSAGE =
   "Checkout is temporarily unavailable. Please try again in a moment.";
@@ -37,7 +37,7 @@ export async function POST(request: NextRequest) {
 
   try {
     const stripe = getStripe();
-    const product = await stripe.products.retrieve(original.stripeProductId, {
+    const product = await stripe.products.retrieve(getProductId(original), {
       expand: ["default_price"],
     });
 

@@ -63,7 +63,10 @@ export const aCertainCharm: Original = {
   ],
   collection: "a-garden-of-small-things",
   related: ["for-the-joy-of-it", "in-her-own-time"],
-  stripeProductId: "prod_VjtFkGhHmlCLan",
+  stripeProductIds: {
+    sandbox: "prod_VjtFkGhHmlCLan",
+    live: "prod_VjtFkGhHmlCLan",
+  },
   published: true,
   createdAt: "2026-12-02",
 };

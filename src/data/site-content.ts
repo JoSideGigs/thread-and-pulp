@@ -54,7 +54,8 @@ export interface Original {
   collection?: string;
   // Slugs of hand-picked related pieces; falls back to the automatic row.
   related?: string[];
-  stripeProductId: string;
+  // Stripe product per mode; getProductId() in src/lib/stripe.ts picks one.
+  stripeProductIds: { sandbox: string; live: string };
   // Unpublished listings are hidden everywhere except in Draft Mode preview.
   published: boolean;
   // ISO date; used to sort available pieces newest first.

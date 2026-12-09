@@ -33,7 +33,10 @@ export const forTheJoyOfIt: Original = {
   tags: ["Anemone","Pink","Coral","Color Block","Contemporary Botanical","Floral Art","Original Acrylic"],
   collection: "a-garden-of-small-things",
   related: ["a-certain-charm","sweet-nothings"],
-  stripeProductId: "prod_VmNL3BdAlQy0hP",
+  stripeProductIds: {
+    sandbox: "prod_VmNL3BdAlQy0hP",
+    live: "prod_VmNZisrUoybV3X",
+  },
   published: false,
   createdAt: "2026-12-09",
 };

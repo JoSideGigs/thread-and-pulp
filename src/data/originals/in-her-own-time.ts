@@ -44,7 +44,10 @@ export const inHerOwnTime: Original = {
   ],
   collection: "a-garden-of-small-things",
   related: ["a-certain-charm", "a-little-daydream"],
-  stripeProductId: "prod_VjWYCiM5QdRvdP",
+  stripeProductIds: {
+    sandbox: "prod_VjWYCiM5QdRvdP",
+    live: "prod_VjWYCiM5QdRvdP",
+  },
   published: true,
   createdAt: "2026-12-01",
 };

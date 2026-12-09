@@ -32,7 +32,10 @@ export const sweetNothings: Original = {
   tags: ["Sweet Peas","Pink","Yellow","Cottage Garden","Botanical Art","Floral Art","Original Acrylic","Small Works"],
   collection: "a-garden-of-small-things",
   related: ["a-quiet-grace","for-the-joy-of-it"],
-  stripeProductId: "prod_VmNLOCJRPXHPKO",
+  stripeProductIds: {
+    sandbox: "prod_VmNLOCJRPXHPKO",
+    live: "prod_VmNYkCVxCsWetD",
+  },
   published: false,
   createdAt: "2026-12-09",
 };

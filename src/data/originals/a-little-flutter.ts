@@ -32,7 +32,10 @@ export const aLittleFlutter: Original = {
   tags: ["Parrot Tulip","Tulip","Peach","Blue","Botanical Art","Floral Art","Original Acrylic","Small Works"],
   collection: "a-garden-of-small-things",
   related: ["in-full-glory","sweet-nothings"],
-  stripeProductId: "prod_VmNLvd2K44gv9q",
+  stripeProductIds: {
+    sandbox: "prod_VmNLvd2K44gv9q",
+    live: "prod_VmNYaKilRnEWXw",
+  },
   published: false,
   createdAt: "2026-12-09",
 };

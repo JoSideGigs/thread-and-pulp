@@ -5,7 +5,7 @@ import type Stripe from "stripe";
 import type { Original } from "@/data/site-content";
 import { originals } from "@/data/originals";
 import type { OriginalsCollection } from "@/data/collections";
-import { getStripe } from "@/lib/stripe";
+import { getProductId, getStripe } from "@/lib/stripe";
 
 export interface OriginalStatus {
   priceCents: number | null;
@@ -84,7 +84,7 @@ const loadProducts = unstable_cache(fetchProducts, ["stripe-originals"], {
 const getStatuses = cache(
   async (): Promise<Map<string, OriginalStatus> | null> => {
     try {
-      const ids = originals.map((o) => o.stripeProductId);
+      const ids = originals.map(getProductId);
       const products = await loadProducts(ids);
       return new Map(products.map((p) => [p.id, toStatus(p)]));
     } catch (error) {
@@ -102,7 +102,7 @@ export async function getOriginalStatus(
   original: Original,
 ): Promise<OriginalStatus> {
   const statuses = await getStatuses();
-  return statuses?.get(original.stripeProductId) ?? UNAVAILABLE;
+  return statuses?.get(getProductId(original)) ?? UNAVAILABLE;
 }
 
 export function formatPrice(cents: number): string {
