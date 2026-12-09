@@ -7,6 +7,8 @@ interface OriginalsGridProps {
   columns?: string;
   // Matching `sizes` hint for the three-or-more layout.
   sizes?: string;
+  // How many leading cards are above the fold and should load eagerly.
+  eagerCount?: number;
 }
 
 // With a small catalog the pieces get large columns instead of leaving empty
@@ -15,6 +17,7 @@ export default function OriginalsGrid({
   listings,
   columns = "sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-10 lg:gap-y-14",
   sizes,
+  eagerCount = 0,
 }: OriginalsGridProps) {
   const count = listings.length;
   const layout =
@@ -32,9 +35,14 @@ export default function OriginalsGrid({
 
   return (
     <ul className={layout}>
-      {listings.map(({ original, status }) => (
+      {listings.map(({ original, status }, index) => (
         <li key={original.slug}>
-          <OriginalCard original={original} status={status} sizes={cardSizes} />
+          <OriginalCard
+            original={original}
+            status={status}
+            sizes={cardSizes}
+            eager={index < eagerCount}
+          />
         </li>
       ))}
     </ul>

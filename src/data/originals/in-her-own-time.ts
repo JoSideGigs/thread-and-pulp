@@ -1,3 +1,4 @@
+import { shippingCentsFor } from "@/data/shipping";
 import type { Original } from "@/data/site-content";
 
 export const inHerOwnTime: Original = {
@@ -5,6 +6,7 @@ export const inHerOwnTime: Original = {
   slug: "in-her-own-time",
   medium: "Acrylic on stretched canvas",
   dimensions: "16 × 20 in (H × W)",
+  shippingCents: shippingCentsFor("16 × 20 in (H × W)"),
   framed: false,
   signature: "Lower right",
   subject: "Magnolia",

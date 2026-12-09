@@ -39,7 +39,7 @@ export default async function CollectionPage() {
           aria-labelledby="collection-heading"
           className="mx-auto max-w-6xl px-6 py-16 lg:px-8 lg:py-20"
         >
-          <div className="max-w-2xl">
+          <div>
             <p className="flex items-center gap-3 font-sans text-xs uppercase tracking-[0.25em] text-olive">
               <span aria-hidden="true" className="h-px w-8 bg-olive/60" />
               Original Fine Art
@@ -61,9 +61,13 @@ export default async function CollectionPage() {
           </div>
 
           <ul className="mt-14 grid gap-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-10 lg:gap-y-14">
-            {listings.map(({ original, status }) => (
+            {listings.map(({ original, status }, index) => (
               <li key={original.slug}>
-                <OriginalCard original={original} status={status} />
+                <OriginalCard
+                  original={original}
+                  status={status}
+                  eager={index < 3}
+                />
               </li>
             ))}
           </ul>

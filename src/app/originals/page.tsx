@@ -40,7 +40,7 @@ export default async function OriginalsPage() {
           aria-labelledby="originals-index-heading"
           className="mx-auto max-w-6xl px-6 py-16 lg:px-8 lg:py-20"
         >
-          <div className="max-w-2xl">
+          <div>
             <p className="flex items-center gap-3 font-sans text-xs uppercase tracking-[0.25em] text-olive">
               <span aria-hidden="true" className="h-px w-8 bg-olive/60" />
               One of One
@@ -75,7 +75,7 @@ export default async function OriginalsPage() {
           </aside>
 
           <div className="mt-14">
-            <OriginalsGrid listings={listings} />
+            <OriginalsGrid listings={listings} eagerCount={3} />
           </div>
         </section>
       </main>

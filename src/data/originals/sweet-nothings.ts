@@ -1,3 +1,4 @@
+import { shippingCentsFor } from "@/data/shipping";
 import type { Original } from "@/data/site-content";
 
 export const sweetNothings: Original = {
@@ -6,6 +7,7 @@ export const sweetNothings: Original = {
   subject: "Sweet Peas",
   medium: "Acrylic on stretched canvas",
   dimensions: "8 × 10 in",
+  shippingCents: shippingCentsFor("8 × 10 in"),
   orientation: "Portrait",
   year: 2026,
   sku: "TPA-AGS-003",

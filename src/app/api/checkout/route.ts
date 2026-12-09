@@ -64,6 +64,18 @@ export async function POST(request: NextRequest) {
       mode: "payment",
       line_items: [{ price: price.id, quantity: 1 }],
       shipping_address_collection: { allowed_countries: ["US"] },
+      shipping_options: [
+        {
+          shipping_rate_data: {
+            type: "fixed_amount",
+            display_name: "Standard shipping (US)",
+            fixed_amount: {
+              amount: original.shippingCents,
+              currency: "usd",
+            },
+          },
+        },
+      ],
       expires_at: Math.floor(Date.now() / 1000) + SESSION_LIFETIME_SECONDS,
       success_url: `${origin}/thank-you?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/originals/${original.slug}`,

@@ -35,6 +35,8 @@ export interface Original {
   subject: string;
   medium: string;
   dimensions: string;
+  // US shipping charge in cents, set from the size (see src/data/shipping.ts).
+  shippingCents: number;
   orientation: string;
   year: number;
   sku: string;

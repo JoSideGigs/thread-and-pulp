@@ -21,7 +21,7 @@ export default function ShippingReturns() {
           <span className={labelClass}>Shipping.</span> Each original is
           carefully packed and usually ships within 5 business days, insured
           and tracked, to addresses within the United States. Shipping is
-          included in the price.
+          calculated by size and shown at checkout.
         </p>
         <p>
           <span className={labelClass}>Returns.</span> If the painting isn’t
@@ -31,7 +31,7 @@ export default function ShippingReturns() {
           </a>{" "}
           within 7 days of delivery to arrange a return. The piece must come
           back in its original condition and packaging. Return shipping is the
-          buyer’s responsibility.
+          buyer’s responsibility. The original shipping charge is not refunded.
         </p>
         <p>
           <span className={labelClass}>Damage.</span> If your painting arrives

@@ -1,4 +1,6 @@
+import { unstable_cache } from "next/cache";
 import { draftMode } from "next/headers";
+import { cache } from "react";
 import type Stripe from "stripe";
 import type { Original } from "@/data/site-content";
 import { originals } from "@/data/originals";
@@ -31,30 +33,76 @@ export function getDefaultPrice(product: Stripe.Product): Stripe.Price | null {
   return price;
 }
 
+function toStatus(product: Stripe.Product): OriginalStatus {
+  const price = getDefaultPrice(product);
+  const sold = isSold(product);
+  return {
+    priceCents: price?.unit_amount ?? null,
+    currency: price?.currency ?? null,
+    sold,
+    purchasable: product.active && price !== null && !sold,
+  };
+}
+
+const RETRY_PAUSE_MS = 400;
+
+// One Stripe request for every listing. Retries once after a short pause; if
+// that also fails the error propagates (and so is never cached).
+async function requestProducts(ids: string[]): Promise<Stripe.Product[]> {
+  const request = () =>
+    getStripe().products.list({
+      ids,
+      limit: 100,
+      expand: ["data.default_price"],
+    });
+  try {
+    return (await request()).data;
+  } catch {
+    await new Promise((resolve) => setTimeout(resolve, RETRY_PAUSE_MS));
+    return (await request()).data;
+  }
+}
+
+// Requests that arrive while a lookup is running (e.g. a browser prefetching
+// every listing link) wait for that one call instead of making their own.
+let inFlight: Promise<Stripe.Product[]> | null = null;
+function fetchProducts(ids: string[]): Promise<Stripe.Product[]> {
+  inFlight ??= requestProducts(ids).finally(() => {
+    inFlight = null;
+  });
+  return inFlight;
+}
+
+// Cached briefly across requests. The Stripe webhook's revalidatePath calls
+// refresh this entry along with the pages when a sale happens; the short
+// lifetime bounds how stale it can ever be. Checkout re-checks Stripe itself.
+const loadProducts = unstable_cache(fetchProducts, ["stripe-originals"], {
+  revalidate: 30,
+});
+
+// Shared by everything rendered in the same request.
+const getStatuses = cache(
+  async (): Promise<Map<string, OriginalStatus> | null> => {
+    try {
+      const ids = originals.map((o) => o.stripeProductId);
+      const products = await loadProducts(ids);
+      return new Map(products.map((p) => [p.id, toStatus(p)]));
+    } catch (error) {
+      // Never report "sold" because Stripe was unreachable; show no price/Buy.
+      console.error(
+        "originals: could not load Stripe products",
+        error instanceof Error ? error.message : error,
+      );
+      return null;
+    }
+  },
+);
+
 export async function getOriginalStatus(
   original: Original,
 ): Promise<OriginalStatus> {
-  try {
-    const product = await getStripe().products.retrieve(
-      original.stripeProductId,
-      { expand: ["default_price"] },
-    );
-    const price = getDefaultPrice(product);
-    const sold = isSold(product);
-    return {
-      priceCents: price?.unit_amount ?? null,
-      currency: price?.currency ?? null,
-      sold,
-      purchasable: product.active && price !== null && !sold,
-    };
-  } catch (error) {
-    // Never report "sold" because Stripe was unreachable; show no price/Buy.
-    console.error(
-      `originals: could not load Stripe product for ${original.slug}`,
-      error instanceof Error ? error.message : error,
-    );
-    return UNAVAILABLE;
-  }
+  const statuses = await getStatuses();
+  return statuses?.get(original.stripeProductId) ?? UNAVAILABLE;
 }
 
 export function formatPrice(cents: number): string {

@@ -1,3 +1,4 @@
+import { shippingCentsFor } from "@/data/shipping";
 import type { Original } from "@/data/site-content";
 
 export const aCertainCharm: Original = {
@@ -5,6 +6,7 @@ export const aCertainCharm: Original = {
   slug: "a-certain-charm",
   medium: "Acrylic on stretched canvas",
   dimensions: "12 × 12 in",
+  shippingCents: shippingCentsFor("12 × 12 in"),
   framed: false,
   signature: "Signed by the artist before shipping",
   subject: "White Magnolia",

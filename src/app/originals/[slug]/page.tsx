@@ -162,7 +162,7 @@ export default async function OriginalPage({
                       {formatPrice(status.priceCents)}
                     </p>
                     <p className="mt-2 font-sans text-sm text-soft-brown">
-                      Free shipping within the United States
+                      Shipping: {formatPrice(original.shippingCents)} within the United States
                     </p>
                     <div className="mt-5">
                       <BuyButton slug={original.slug} />
