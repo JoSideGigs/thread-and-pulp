@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import BuyButton from "@/components/BuyButton";
 import OriginalCard from "@/components/OriginalCard";
 import {
   collectionPath,
@@ -9,7 +10,7 @@ import {
   originalsCollections,
 } from "@/data/collections";
 import { getOriginalBySlug } from "@/data/originals";
-import { getCollectionListings } from "@/lib/originals";
+import { formatPrice, getCollectionListings } from "@/lib/originals";
 
 // On-demand revalidation comes from the Stripe webhook; this is a fallback.
 export const revalidate = 3600;
@@ -69,6 +70,16 @@ export default async function CollectionPage({ params }: { params: Params }) {
   const listings = await getCollectionListings(collection);
   const twoUp = collection.grid === "two";
 
+  // The full set is offered only while every piece can still be bought.
+  const setAvailable =
+    collection.fullSet !== undefined &&
+    listings.length === collection.pieces.length &&
+    listings.every(({ status }) => status.purchasable);
+  const setPriceCents = listings.reduce(
+    (sum, { status }) => sum + (status.priceCents ?? 0),
+    0,
+  );
+
   return (
     <div id="top">
       <SiteHeader />
@@ -97,6 +108,31 @@ export default async function CollectionPage({ params }: { params: Params }) {
               ))}
             </div>
           </div>
+
+          {setAvailable && collection.fullSet && (
+            <aside
+              aria-labelledby="full-set-heading"
+              className="mt-12 flex flex-col gap-6 border-y border-sand/60 py-7 sm:flex-row sm:items-center sm:justify-between"
+            >
+              <div>
+                <h2
+                  id="full-set-heading"
+                  className="font-display text-2xl tracking-tight"
+                >
+                  Collect the Full Set
+                </h2>
+                <p className="mt-2 font-serif text-lg italic text-soft-brown">
+                  All {listings.length} paintings together,{" "}
+                  {formatPrice(setPriceCents)}. Packed in one box with a single{" "}
+                  {formatPrice(collection.fullSet.shippingCents)} shipping
+                  charge.
+                </p>
+              </div>
+              <div className="shrink-0">
+                <BuyButton collection={collection.slug} label="Buy the full set" />
+              </div>
+            </aside>
+          )}
 
           <ul
             className={

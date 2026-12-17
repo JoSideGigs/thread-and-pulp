@@ -25,6 +25,10 @@ export interface OriginalsCollection {
   // One-line mention on the Originals page, and the text of its link.
   banner: string;
   linkLabel: string;
+  // Optional: let a buyer take every piece in one purchase. Each piece is
+  // charged at its own Stripe price; only the shipping differs (one box).
+  // The offer shows only while every piece is still available.
+  fullSet?: { shippingCents: number };
 }
 
 export const gardenOfSmallThings: OriginalsCollection = {
@@ -109,6 +113,8 @@ export const sunshineAndOtherWildThings: OriginalsCollection = {
   banner:
     "Sunshine & Other Wild Things, a mini collection of four small paintings.",
   linkLabel: "Explore the Mini Collection",
+  // One box for all four, instead of four separate shipping charges.
+  fullSet: { shippingCents: 1695 },
 };
 
 // Newest first; this is the order used on the homepage and Originals page.

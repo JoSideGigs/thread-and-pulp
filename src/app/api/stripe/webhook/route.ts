@@ -39,9 +39,14 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: true });
   }
 
-  const productId = session.metadata?.product_id;
+  // A single piece carries product_id; a full-set purchase carries a
+  // comma-separated product_ids list. Every product named is marked sold.
+  const productIds = [
+    session.metadata?.product_id,
+    ...(session.metadata?.product_ids?.split(",") ?? []),
+  ].filter((id): id is string => Boolean(id));
   const slug = session.metadata?.slug;
-  if (!productId) {
+  if (productIds.length === 0) {
     console.error(
       `stripe webhook: session ${session.id} has no product_id metadata`,
     );
@@ -50,16 +55,18 @@ export async function POST(request: NextRequest) {
 
   try {
     const stripe = getStripe();
-    const product = await stripe.products.retrieve(productId);
-    if (isSold(product)) {
-      // Another paid session already claimed this piece; needs a manual refund.
-      console.error(
-        `stripe webhook: ${productId} was already sold; session ${session.id} may need a refund`,
-      );
+    for (const productId of productIds) {
+      const product = await stripe.products.retrieve(productId);
+      if (isSold(product)) {
+        // Another paid session already claimed this piece; needs a manual refund.
+        console.error(
+          `stripe webhook: ${productId} was already sold; session ${session.id} may need a refund`,
+        );
+      }
+      await stripe.products.update(productId, { metadata: { sold: "true" } });
     }
-    await stripe.products.update(productId, { metadata: { sold: "true" } });
   } catch (error) {
-    // Non-2xx so Stripe retries the delivery.
+    // Non-2xx so Stripe retries the delivery (marking sold twice is harmless).
     console.error(
       "stripe webhook: could not mark product sold",
       error instanceof Error ? error.message : error,
@@ -70,7 +77,7 @@ export async function POST(request: NextRequest) {
   revalidatePath("/");
   revalidatePath("/originals");
   revalidatePath("/originals/collections/[collection]", "page");
-  if (slug) {
+  if (slug && productIds.length === 1) {
     revalidatePath(`/originals/${slug}`);
   } else {
     revalidatePath("/originals/[slug]", "page");
