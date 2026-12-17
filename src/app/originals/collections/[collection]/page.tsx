@@ -15,9 +15,9 @@ import { formatPrice, getCollectionListings } from "@/lib/originals";
 // On-demand revalidation comes from the Stripe webhook; this is a fallback.
 export const revalidate = 3600;
 
-// One page per collection in src/data/collections.ts; anything else is a 404.
-export const dynamicParams = false;
-
+// One page per collection in src/data/collections.ts. Unknown slugs fall
+// through to notFound() below. (Do not set dynamicParams = false here: with
+// it, the page 404s after the sale webhook refreshes it.)
 export function generateStaticParams() {
   return originalsCollections.map((c) => ({ collection: c.slug }));
 }

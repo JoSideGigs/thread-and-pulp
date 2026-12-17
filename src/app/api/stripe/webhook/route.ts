@@ -1,5 +1,6 @@
 import { revalidatePath } from "next/cache";
 import { NextResponse, type NextRequest } from "next/server";
+import { collectionPath, originalsCollections } from "@/data/collections";
 import { isSold } from "@/lib/originals";
 import { getStripe } from "@/lib/stripe";
 
@@ -76,7 +77,9 @@ export async function POST(request: NextRequest) {
 
   revalidatePath("/");
   revalidatePath("/originals");
-  revalidatePath("/originals/collections/[collection]", "page");
+  for (const collection of originalsCollections) {
+    revalidatePath(collectionPath(collection.slug));
+  }
   if (slug && productIds.length === 1) {
     revalidatePath(`/originals/${slug}`);
   } else {
