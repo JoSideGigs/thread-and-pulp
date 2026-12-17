@@ -69,6 +69,7 @@ export async function POST(request: NextRequest) {
 
   revalidatePath("/");
   revalidatePath("/originals");
+  revalidatePath("/originals/collections/[collection]", "page");
   if (slug) {
     revalidatePath(`/originals/${slug}`);
   } else {

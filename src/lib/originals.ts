@@ -84,7 +84,9 @@ const loadProducts = unstable_cache(fetchProducts, ["stripe-originals"], {
 const getStatuses = cache(
   async (): Promise<Map<string, OriginalStatus> | null> => {
     try {
-      const ids = originals.map(getProductId);
+      // A listing may have no product in the current mode (e.g. no sandbox
+      // copy); it then shows no price or Buy button.
+      const ids = originals.map(getProductId).filter(Boolean);
       const products = await loadProducts(ids);
       return new Map(products.map((p) => [p.id, toStatus(p)]));
     } catch (error) {

@@ -1,3 +1,5 @@
+import PrintInterestForm from "@/components/PrintInterestForm";
+
 export default function PrintCollectionNote() {
   return (
     <section
@@ -26,12 +28,7 @@ export default function PrintCollectionNote() {
               Thread &amp; Pulp Atelier into your home. The collection is
               currently in development.
             </p>
-            <a
-              href="#notify"
-              className="mt-7 inline-block w-full border border-deep-brown bg-deep-brown px-8 py-4 text-center font-sans text-xs uppercase tracking-[0.2em] text-paper transition-colors hover:border-olive hover:bg-olive sm:w-auto"
-            >
-              Join the Studio List
-            </a>
+            <PrintInterestForm />
           </div>
         </div>
       </div>

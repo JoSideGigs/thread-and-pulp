@@ -8,6 +8,23 @@ export interface OriginalsCollection {
   metaDescription: string;
   // Display order on the collection page.
   pieces: string[];
+  // Small label above the title on the collection page.
+  label: string;
+  // "three" suits larger collections; "two" shows a mini collection two by two.
+  grid: "three" | "two";
+  // Slug of the piece used as the page's social sharing image.
+  shareImagePiece: string;
+  // Homepage feature block.
+  feature: {
+    eyebrow: string;
+    paragraphs: string[];
+    pieces: string[];
+    // Also show a "Shop Original Art" button beside the collection button.
+    shopButton?: boolean;
+  };
+  // One-line mention on the Originals page, and the text of its link.
+  banner: string;
+  linkLabel: string;
 }
 
 export const gardenOfSmallThings: OriginalsCollection = {
@@ -35,9 +52,70 @@ export const gardenOfSmallThings: OriginalsCollection = {
     "a-little-flutter",
     "in-full-glory",
   ],
+  label: "Original Fine Art",
+  grid: "three",
+  shareImagePiece: "in-her-own-time",
+  feature: {
+    eyebrow: "The Botanical Collection",
+    paragraphs: [
+      "A little garden of eight original botanical paintings, gathered together through expressive brushwork, thoughtful color and a love for the things that grow.",
+      "From intimate floral studies to larger statement pieces, discover one-of-a-kind artwork painted by hand.",
+    ],
+    pieces: ["a-quiet-grace", "a-little-daydream", "a-little-flutter"],
+    shopButton: true,
+  },
+  banner: "A Garden of Small Things, eight original botanical paintings.",
+  linkLabel: "View the collection",
 };
 
-export const originalsCollections = [gardenOfSmallThings];
+// To add another mini collection: copy this block, list its pieces, and add
+// it to originalsCollections below. Its page, homepage feature, Originals
+// mention and sitemap entry all follow from this data.
+export const sunshineAndOtherWildThings: OriginalsCollection = {
+  slug: "sunshine-and-other-wild-things",
+  title: "Sunshine & Other Wild Things",
+  subtitle:
+    "A little sunshine, a little whimsy, and flowers with minds of their own.",
+  description: [
+    "Sunshine & Other Wild Things is a collection of four small original paintings inspired by the simple joy of color, freshly gathered flowers, and the wonderfully untamed nature of things that grow.",
+    "From ruffled petals to striped pottery and wandering shadows, each piece was painted to bring a little personality and a happy pop of color into the everyday corners of your home.",
+  ],
+  shortDescription:
+    "Four small original acrylic paintings, each 6 × 6 inches, full of color, freshly gathered flowers, and a little everyday sunshine.",
+  seoTitle: "Sunshine & Other Wild Things | Thread & Pulp Atelier",
+  metaDescription:
+    "Explore Sunshine & Other Wild Things, a mini collection of four original 6 × 6 acrylic flower paintings by Ashley Webster at Thread & Pulp Atelier.",
+  pieces: [
+    "a-little-carried-away",
+    "on-the-sunny-side",
+    "a-certain-boldness",
+    "a-sweet-little-commotion",
+  ],
+  label: "A Mini Collection",
+  grid: "two",
+  shareImagePiece: "on-the-sunny-side",
+  feature: {
+    eyebrow: "New Mini Collection",
+    paragraphs: [
+      "Four little paintings with plenty of personality. A joyful gathering of colorful blooms, playful shadows, and a little everyday sunshine.",
+    ],
+    pieces: [
+      "a-little-carried-away",
+      "on-the-sunny-side",
+      "a-certain-boldness",
+      "a-sweet-little-commotion",
+    ],
+  },
+  banner:
+    "Sunshine & Other Wild Things, a mini collection of four small paintings.",
+  linkLabel: "Explore the Mini Collection",
+};
+
+// Newest first; this is the order used on the homepage and Originals page.
+export const originalsCollections = [
+  sunshineAndOtherWildThings,
+  gardenOfSmallThings,
+];
 
 export function getCollection(slug: string): OriginalsCollection | undefined {
   return originalsCollections.find((c) => c.slug === slug);

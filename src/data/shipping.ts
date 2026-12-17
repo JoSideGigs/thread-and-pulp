@@ -1,6 +1,7 @@
 // US shipping charge in cents, by canvas size. Sizes are written smaller
 // side first, e.g. "8x10".
 const SHIPPING_CENTS_BY_SIZE: Record<string, number> = {
+  "6x6": 895,
   "8x10": 1295,
   "11x14": 1695,
   "12x12": 1695,
