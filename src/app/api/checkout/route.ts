@@ -1,5 +1,6 @@
 import { draftMode } from "next/headers";
 import { NextResponse, type NextRequest } from "next/server";
+import { collectionPath, getCollection } from "@/data/collections";
 import { getOriginalBySlug } from "@/data/originals";
 import { getDefaultPrice, isSold } from "@/lib/originals";
 import { getProductId, getStripe } from "@/lib/stripe";
@@ -12,11 +13,130 @@ const UNAVAILABLE_MESSAGE =
 // keeps the full 30 minutes usable.
 const SESSION_LIFETIME_SECONDS = 31 * 60;
 
+type CheckoutLine = { price: string; quantity: 1 };
+
+interface CheckoutPlan {
+  lines: CheckoutLine[];
+  shippingCents: number;
+  cancelPath: string;
+  metadata: Record<string, string>;
+}
+
+type PlanResult =
+  | { ok: true; plan: CheckoutPlan }
+  | { ok: false; error: string; status: number };
+
+const NOT_FOUND: PlanResult = {
+  ok: false,
+  error: "That piece could not be found.",
+  status: 404,
+};
+const UNAVAILABLE: PlanResult = {
+  ok: false,
+  error: UNAVAILABLE_MESSAGE,
+  status: 500,
+};
+
+// One piece. The client only names the listing; product and price come from
+// the repo and Stripe, never from the request.
+async function planSingle(slug: string, previewing: boolean): Promise<PlanResult> {
+  const original = getOriginalBySlug(slug);
+  if (!original || (!original.published && !previewing)) return NOT_FOUND;
+
+  const product = await getStripe().products.retrieve(getProductId(original), {
+    expand: ["default_price"],
+  });
+  if (isSold(product)) {
+    return {
+      ok: false,
+      error: "Sorry, this piece has already been sold.",
+      status: 409,
+    };
+  }
+  const price = getDefaultPrice(product);
+  if (!product.active || !price) {
+    console.error(
+      `checkout route: product for ${original.slug} is inactive or has no usable USD default price`,
+    );
+    return UNAVAILABLE;
+  }
+  return {
+    ok: true,
+    plan: {
+      lines: [{ price: price.id, quantity: 1 }],
+      shippingCents: original.shippingCents,
+      cancelPath: `/originals/${original.slug}`,
+      metadata: { product_id: product.id, slug: original.slug },
+    },
+  };
+}
+
+// Every piece of a collection in one purchase. Each piece is charged at its
+// own Stripe price; the collection sets the single shipping charge. Refused
+// unless every piece is still available.
+async function planFullSet(slug: string, previewing: boolean): Promise<PlanResult> {
+  const collection = getCollection(slug);
+  if (!collection?.fullSet) return NOT_FOUND;
+
+  const pieces = collection.pieces.flatMap((pieceSlug) => {
+    const original = getOriginalBySlug(pieceSlug);
+    return original ? [original] : [];
+  });
+  if (
+    pieces.length !== collection.pieces.length ||
+    pieces.some((o) => !o.published && !previewing)
+  ) {
+    return NOT_FOUND;
+  }
+
+  const ids = pieces.map(getProductId);
+  const { data: products } = await getStripe().products.list({
+    ids,
+    limit: 100,
+    expand: ["data.default_price"],
+  });
+
+  const lines: CheckoutLine[] = [];
+  for (const id of ids) {
+    const product = products.find((p) => p.id === id);
+    if (!product) {
+      console.error(`checkout route: full set product ${id} was not found`);
+      return UNAVAILABLE;
+    }
+    if (isSold(product)) {
+      return {
+        ok: false,
+        error:
+          "Sorry, a piece from this set has just been sold, so the full set is no longer available.",
+        status: 409,
+      };
+    }
+    const price = getDefaultPrice(product);
+    if (!product.active || !price) {
+      console.error(
+        `checkout route: full set product ${id} is inactive or has no usable USD default price`,
+      );
+      return UNAVAILABLE;
+    }
+    lines.push({ price: price.id, quantity: 1 });
+  }
+
+  return {
+    ok: true,
+    plan: {
+      lines,
+      shippingCents: collection.fullSet.shippingCents,
+      cancelPath: collectionPath(collection.slug),
+      // The webhook marks every product listed here as sold.
+      metadata: { product_ids: ids.join(","), collection: collection.slug },
+    },
+  };
+}
+
 export async function POST(request: NextRequest) {
-  let slug: unknown;
+  let body: { slug?: unknown; collection?: unknown } | null;
   try {
-    const body = await request.json();
-    slug = body?.slug;
+    body = await request.json();
   } catch {
     return NextResponse.json(
       { ok: false, error: "Invalid request." },
@@ -24,62 +144,41 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  // The client only names the listing; product and price come from the repo
-  // and Stripe, never from the request.
-  const original = typeof slug === "string" ? getOriginalBySlug(slug) : undefined;
   const previewing = (await draftMode()).isEnabled;
-  if (!original || (!original.published && !previewing)) {
-    return NextResponse.json(
-      { ok: false, error: "That piece could not be found." },
-      { status: 404 },
-    );
-  }
 
   try {
-    const stripe = getStripe();
-    const product = await stripe.products.retrieve(getProductId(original), {
-      expand: ["default_price"],
-    });
-
-    if (isSold(product)) {
+    const result =
+      typeof body?.collection === "string"
+        ? await planFullSet(body.collection, previewing)
+        : typeof body?.slug === "string"
+          ? await planSingle(body.slug, previewing)
+          : NOT_FOUND;
+    if (!result.ok) {
       return NextResponse.json(
-        { ok: false, error: "Sorry, this piece has already been sold." },
-        { status: 409 },
+        { ok: false, error: result.error },
+        { status: result.status },
       );
     }
-
-    const price = getDefaultPrice(product);
-    if (!product.active || !price) {
-      console.error(
-        `checkout route: product for ${original.slug} is inactive or has no usable USD default price`,
-      );
-      return NextResponse.json(
-        { ok: false, error: UNAVAILABLE_MESSAGE },
-        { status: 500 },
-      );
-    }
+    const { plan } = result;
 
     const origin = request.nextUrl.origin;
-    const session = await stripe.checkout.sessions.create({
+    const session = await getStripe().checkout.sessions.create({
       mode: "payment",
-      line_items: [{ price: price.id, quantity: 1 }],
+      line_items: plan.lines,
       shipping_address_collection: { allowed_countries: ["US"] },
       shipping_options: [
         {
           shipping_rate_data: {
             type: "fixed_amount",
             display_name: "Standard shipping (US)",
-            fixed_amount: {
-              amount: original.shippingCents,
-              currency: "usd",
-            },
+            fixed_amount: { amount: plan.shippingCents, currency: "usd" },
           },
         },
       ],
       expires_at: Math.floor(Date.now() / 1000) + SESSION_LIFETIME_SECONDS,
       success_url: `${origin}/thank-you?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${origin}/originals/${original.slug}`,
-      metadata: { product_id: product.id, slug: original.slug },
+      cancel_url: `${origin}${plan.cancelPath}`,
+      metadata: plan.metadata,
     });
 
     if (!session.url) {
