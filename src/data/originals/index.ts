@@ -1,5 +1,10 @@
 import type { Original } from "@/data/site-content";
+import { aCertainBoldness } from "./a-certain-boldness";
 import { aCertainCharm } from "./a-certain-charm";
+import { aLittleCarriedAway } from "./a-little-carried-away";
+import { aLittleMoreSunshine } from "./a-little-more-sunshine";
+import { aSweetLittleCommotion } from "./a-sweet-little-commotion";
+import { onTheSunnySide } from "./on-the-sunny-side";
 import { aLittleDaydream } from "./a-little-daydream";
 import { aLittleFlutter } from "./a-little-flutter";
 import { aQuietGrace } from "./a-quiet-grace";
@@ -21,6 +26,11 @@ export const originals: Original[] = [
   forTheJoyOfIt,
   gatheredInGrace,
   anOdeToTheOrdinary,
+  aLittleCarriedAway,
+  onTheSunnySide,
+  aCertainBoldness,
+  aSweetLittleCommotion,
+  aLittleMoreSunshine,
 ];
 
 export function getOriginalBySlug(slug: string): Original | undefined {
