@@ -48,7 +48,7 @@ export default function PrintInterestForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="shrink-0 whitespace-nowrap border border-deep-brown bg-deep-brown px-6 py-3 font-sans text-xs uppercase tracking-[0.18em] text-paper transition-colors hover:border-olive hover:bg-olive disabled:cursor-wait disabled:opacity-60"
+          className="shrink-0 whitespace-nowrap border border-deep-brown bg-deep-brown px-6 py-3 font-sans text-xs uppercase tracking-[0.18em] text-paper! transition-colors hover:border-olive hover:bg-olive disabled:cursor-wait disabled:opacity-60"
         >
           {isSubmitting ? "Sending\u2026" : "Notify Me"}
         </button>

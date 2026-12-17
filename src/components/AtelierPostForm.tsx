@@ -5,13 +5,15 @@ import Honeypot from "@/components/Honeypot";
 import { useSignup } from "@/components/useSignup";
 import { atelierPost } from "@/data/atelier-post";
 
+// globals.css makes buttons inherit their text color, so button text colors
+// below are marked important (the trailing "!").
 const styles = {
   // On the cream letter card.
   letter: {
     input:
       "border-sand bg-paper text-deep-brown placeholder:text-taupe focus:border-soft-brown",
     button:
-      "border-deep-brown bg-deep-brown text-paper hover:border-olive hover:bg-olive",
+      "border-deep-brown bg-deep-brown text-paper! hover:border-olive hover:bg-olive",
     confirmation: "border-olive/50 bg-paper text-deep-brown",
     error: "text-soft-brown",
   },
@@ -20,7 +22,7 @@ const styles = {
     input:
       "border-paper/30 bg-transparent text-paper placeholder:text-sand focus:border-paper",
     button:
-      "border-paper/70 text-paper hover:border-paper hover:bg-paper hover:text-deep-brown",
+      "border-paper/70 text-paper! hover:border-paper hover:bg-paper hover:text-deep-brown!",
     confirmation: "border-paper/30 text-paper",
     error: "text-linen",
   },

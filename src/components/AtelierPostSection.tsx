@@ -53,7 +53,7 @@ function Postmark() {
     <svg
       aria-hidden="true"
       viewBox="0 0 100 100"
-      className="pointer-events-none absolute right-5 top-5 hidden h-24 w-24 rotate-12 text-olive/45 sm:block"
+      className="pointer-events-none absolute right-5 top-5 hidden h-24 w-24 rotate-12 text-olive/60 sm:block"
       fill="none"
       stroke="currentColor"
     >
@@ -63,8 +63,8 @@ function Postmark() {
       <text
         fill="currentColor"
         stroke="none"
-        fontSize="8.5"
-        letterSpacing="2.4"
+        fontSize="6.5"
+        letterSpacing="1.3"
         className="font-sans uppercase"
       >
         <textPath href="#postmark-arc" startOffset="50%" textAnchor="middle">
