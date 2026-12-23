@@ -2,16 +2,65 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import PurchaseEvent, {
+  type PurchaseSummary,
+} from "@/components/PurchaseEvent";
+import { getStripe } from "@/lib/stripe";
 
 export const metadata: Metadata = {
   title: "Thank You | Thread & Pulp Atelier",
   robots: { index: false, follow: false },
 };
 
-export default function ThankYouPage() {
+// Order totals for Analytics, read from Stripe using the session id Stripe
+// puts in the address. Amounts and item names only; no customer details.
+async function getPurchase(sessionId: unknown): Promise<PurchaseSummary | null> {
+  if (typeof sessionId !== "string" || !sessionId.startsWith("cs_")) {
+    return null;
+  }
+  try {
+    const session = await getStripe().checkout.sessions.retrieve(sessionId, {
+      expand: ["line_items.data.price.product"],
+    });
+    if (session.payment_status !== "paid" || session.amount_total === null) {
+      return null;
+    }
+    return {
+      transactionId: session.id,
+      value: session.amount_total / 100,
+      shipping: (session.total_details?.amount_shipping ?? 0) / 100,
+      items: (session.line_items?.data ?? []).map((line) => {
+        const product = line.price?.product;
+        return {
+          item_id:
+            typeof product === "string" ? product : (product?.id ?? "unknown"),
+          item_name: line.description ?? "Original painting",
+          price: line.amount_subtotal / 100,
+          quantity: line.quantity ?? 1,
+        };
+      }),
+    };
+  } catch (error) {
+    // The thank-you page must still show even if Stripe cannot be reached.
+    console.error(
+      "thank-you page: could not load the order for Analytics",
+      error instanceof Error ? error.message : error,
+    );
+    return null;
+  }
+}
+
+export default async function ThankYouPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ session_id?: string | string[] }>;
+}) {
+  const purchase = await getPurchase((await searchParams).session_id);
+
   return (
     <div id="top">
       <SiteHeader />
+      {purchase && <PurchaseEvent purchase={purchase} />}
       <main>
         <section
           aria-labelledby="thank-you-heading"
