@@ -24,11 +24,11 @@ export const metadata: Metadata = {
   },
   title: "Thread & Pulp Atelier | Original Fine Art by Ashley Webster",
   description:
-    "Discover original fine art from Thread & Pulp Atelier, an independent artist-led studio working in acrylic and watercolor. Explore available original paintings and preview forthcoming print and textile collections.",
+    "Discover original fine art from Thread & Pulp Atelier, an independent artist-led studio working in acrylic, watercolor, and mixed media. Explore available original paintings and preview forthcoming print and textile collections.",
   openGraph: {
     title: "Thread & Pulp Atelier | Original Fine Art by Ashley Webster",
     description:
-      "Discover original fine art from Thread & Pulp Atelier, an independent artist-led studio working in acrylic and watercolor. Explore available original paintings and preview forthcoming print and textile collections.",
+      "Discover original fine art from Thread & Pulp Atelier, an independent artist-led studio working in acrylic, watercolor, and mixed media. Explore available original paintings and preview forthcoming print and textile collections.",
     type: "website",
     images: [
       {

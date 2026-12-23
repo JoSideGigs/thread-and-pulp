@@ -26,7 +26,7 @@ export default async function OriginalsSection() {
         </h2>
         <p className="mt-5 text-lg leading-relaxed text-soft-brown">
           An evolving collection of original paintings, each with its own
-          character, movement, and story. Working in acrylic and watercolor, I
+          character, movement, and story. Working in acrylic, watercolor, and mixed media, I
           explore the expressive possibilities of paint and the individuality
           of creating something by hand.
         </p>
