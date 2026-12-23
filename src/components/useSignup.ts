@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { trackEvent } from "@/lib/analytics";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const GENERIC_ERROR = "Something went wrong. Please try again in a moment.";
@@ -47,6 +48,8 @@ export function useSignup(list: SignupList, source: string) {
       });
       const data = await response.json().catch(() => null);
       if (response.ok && data?.ok) {
+        // No email address is sent to Analytics, only which form was used.
+        trackEvent("sign_up", { method: list, form: source });
         setStatus({ state: "success" });
         return;
       }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 
 const GENERIC_ERROR = "Something went wrong. Please try again in a moment.";
 
@@ -21,6 +22,9 @@ export default function BuyButton({
   const handleClick = async () => {
     setPending(true);
     setError(null);
+    trackEvent("begin_checkout", {
+      items: [{ item_id: collection ? `full-set:${collection}` : slug }],
+    });
     try {
       const response = await fetch("/api/checkout", {
         method: "POST",

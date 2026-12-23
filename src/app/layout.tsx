@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, Newsreader } from "next/font/google";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -51,6 +52,7 @@ export default function RootLayout({
       className={`${fraunces.variable} ${newsreader.variable} antialiased`}
     >
       <body className="min-h-svh bg-paper text-deep-brown">{children}</body>
+      <GoogleAnalytics />
     </html>
   );
 }
