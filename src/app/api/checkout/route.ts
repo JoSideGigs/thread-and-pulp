@@ -1,3 +1,4 @@
+import type Stripe from "stripe";
 import { draftMode } from "next/headers";
 import { NextResponse, type NextRequest } from "next/server";
 import { collectionPath, getCollection } from "@/data/collections";
@@ -39,7 +40,10 @@ const UNAVAILABLE: PlanResult = {
 
 // One piece. The client only names the listing; product and price come from
 // the repo and Stripe, never from the request.
-async function planSingle(slug: string, previewing: boolean): Promise<PlanResult> {
+async function planSingle(
+  slug: string,
+  previewing: boolean,
+): Promise<PlanResult> {
   const original = getOriginalBySlug(slug);
   if (!original || (!original.published && !previewing)) return NOT_FOUND;
   if (original.collected) {
@@ -81,7 +85,10 @@ async function planSingle(slug: string, previewing: boolean): Promise<PlanResult
 // Every piece of a collection in one purchase. Each piece is charged at its
 // own Stripe price; the collection sets the single shipping charge. Refused
 // unless every piece is still available.
-async function planFullSet(slug: string, previewing: boolean): Promise<PlanResult> {
+async function planFullSet(
+  slug: string,
+  previewing: boolean,
+): Promise<PlanResult> {
   const collection = getCollection(slug);
   if (!collection?.fullSet) return NOT_FOUND;
 
@@ -177,7 +184,7 @@ export async function POST(request: NextRequest) {
     const { plan } = result;
 
     const origin = request.nextUrl.origin;
-    const session = await getStripe().checkout.sessions.create({
+    const sessionParams: Stripe.Checkout.SessionCreateParams = {
       mode: "payment",
       line_items: plan.lines,
       shipping_address_collection: { allowed_countries: ["US"] },
@@ -194,7 +201,23 @@ export async function POST(request: NextRequest) {
       success_url: `${origin}/thank-you?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}${plan.cancelPath}`,
       metadata: plan.metadata,
-    });
+    };
+    let session: Stripe.Checkout.Session;
+    try {
+      // Stripe shows a "keep me updated" checkbox where the law allows. The
+      // webhook adds buyers who tick it to The Atelier Post.
+      session = await getStripe().checkout.sessions.create({
+        ...sessionParams,
+        consent_collection: { promotions: "auto" },
+      });
+    } catch (error) {
+      // If Stripe will not offer the checkbox, the sale still goes ahead.
+      console.error(
+        "checkout route: could not offer the updates checkbox; continuing without it",
+        error instanceof Error ? error.message : error,
+      );
+      session = await getStripe().checkout.sessions.create(sessionParams);
+    }
 
     if (!session.url) {
       console.error("checkout route: Stripe returned a session without a url");
