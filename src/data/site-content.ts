@@ -53,6 +53,10 @@ export interface Original {
   // Optional classification shown in the details list, e.g. "Botanical Still
   // Life". Display only; there is no category page.
   category?: string;
+  // Set true for a piece that left the studio without a website sale (a gift,
+  // an in-person sale). It shows as Collected and cannot be bought, whatever
+  // Stripe says.
+  collected?: boolean;
   // Slug of the collection this piece belongs to (see src/data/collections.ts).
   collection?: string;
   // Slugs of hand-picked related pieces; falls back to the automatic row.

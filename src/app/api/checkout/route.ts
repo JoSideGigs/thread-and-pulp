@@ -42,6 +42,13 @@ const UNAVAILABLE: PlanResult = {
 async function planSingle(slug: string, previewing: boolean): Promise<PlanResult> {
   const original = getOriginalBySlug(slug);
   if (!original || (!original.published && !previewing)) return NOT_FOUND;
+  if (original.collected) {
+    return {
+      ok: false,
+      error: "Sorry, this piece has already been sold.",
+      status: 409,
+    };
+  }
 
   const product = await getStripe().products.retrieve(getProductId(original), {
     expand: ["default_price"],
@@ -87,6 +94,14 @@ async function planFullSet(slug: string, previewing: boolean): Promise<PlanResul
     pieces.some((o) => !o.published && !previewing)
   ) {
     return NOT_FOUND;
+  }
+  if (pieces.some((o) => o.collected)) {
+    return {
+      ok: false,
+      error:
+        "Sorry, a piece from this set has been sold, so the full set is no longer available.",
+      status: 409,
+    };
   }
 
   const ids = pieces.map(getProductId);

@@ -36,5 +36,7 @@ export const aLittleMoreSunshine: Original = {
     live: "prod_VpMRTpT12pTANy",
   },
   published: true,
+  // Gifted by the artist, December 2026. Kept on the site as a portfolio piece.
+  collected: true,
   createdAt: "2026-12-17",
 };

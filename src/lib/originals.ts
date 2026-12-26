@@ -104,7 +104,12 @@ export async function getOriginalStatus(
   original: Original,
 ): Promise<OriginalStatus> {
   const statuses = await getStatuses();
-  return statuses?.get(getProductId(original)) ?? UNAVAILABLE;
+  const status = statuses?.get(getProductId(original)) ?? UNAVAILABLE;
+  // Marked collected in the listing file (gift, in-person sale).
+  if (original.collected) {
+    return { ...status, sold: true, purchasable: false };
+  }
+  return status;
 }
 
 export function formatPrice(cents: number): string {
